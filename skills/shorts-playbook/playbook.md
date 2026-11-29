@@ -57,11 +57,11 @@ What worked best in the batch (HYPOTHESIS):
 
 ## 5. Visual grammar
 
-**The house look (same type of video, your own world).** The format and the *kind* of look are free to borrow: stylised 3D CGI people and objects, tabletop macro shots, x-ray cutaways, fast cuts and colour-coded overlays. Characters, sets, stories and branding must be your own.
+**The house look (same type of video, your own world).** The format and the *kind* of look are free to borrow: realistic 3D CGI people and objects (video-game-cutscene realism, never cartoon or Pixar), tabletop macro shots, x-ray cutaways, fast cuts and colour-coded overlays. Characters, sets, stories and branding must be your own.
 
-Default `STYLE_house` description, used in every image prompt (see `shorts-assets`):
+Default `STYLE_house` description, used in every image prompt (see `shorts-assets`). Words like "stylised", "cute" or "expressive eyes" make image models drift to Pixar-style cartoons, so the description says what to avoid:
 
-> Stylised semi-realistic 3D CGI animation render, smooth clean skin shading with a soft subsurface glow, slightly large expressive eyes, simplified realistic proportions, crisp detailed materials, soft diffuse studio lighting with a gentle rim light, shallow depth of field, clean uncluttered sets with few props. Palette: muted cool teal-grey surroundings with one warm accent colour on the story object.
+> Realistic 3D CGI animation render, like a modern video-game cutscene or Unreal Engine cinematic: realistic human proportions and normal-sized eyes, faces only slightly simplified, smooth slightly waxy skin with soft subsurface scattering, realistic hair and fabric with natural folds, realistic everyday objects with clean materials, bright soft global-illumination lighting with no harsh shadows, shallow depth of field with a strongly blurred background. Not a cartoon, not Pixar or Disney style, no big heads or oversized eyes, not anime, not a photograph. Palette: teal and grey surroundings, beige and light-wood surfaces, one saturated orange story object.
 
 **Shot types that define the look:**
 - wide establishing → medium → macro close-up of hands or the object;

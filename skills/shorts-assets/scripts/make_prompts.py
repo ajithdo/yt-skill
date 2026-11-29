@@ -49,7 +49,7 @@ def ref_prompts(a, style):
     if kind == 'character':
         return [
             ('file', 'full body, front',
-             f'{s}. Character reference sheet image. {d}. Full body from head to shoes, standing straight, facing '
+             f'{s}. Full-body 3D character render for reference. {d}. Full body from head to shoes, standing straight, facing '
              f'the camera, relaxed neutral expression, arms slightly away from the body, no props, {PLAIN}. '
              f'Vertical 9:16. No text.'),
             ('file2', 'face close-up, three-quarter view',
@@ -67,7 +67,7 @@ def ref_prompts(a, style):
                         f'Same lighting, colours and props. Vertical 9:16. No text.'))
         return out
     return [('file', 'prop on plain background',
-             f'{s}. Prop reference image: {d}. One object, centred, three-quarter view, no hands, {PLAIN}. '
+             f'{s}. 3D render of a single prop for reference, in the same render style: {d}. One object, centred, three-quarter view, no hands, {PLAIN}. '
              f'Vertical 9:16. Any label text exactly as written in quotes; otherwise no text.')]
 
 
