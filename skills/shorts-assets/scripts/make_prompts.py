@@ -22,7 +22,12 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from assetlib import MODELS, credits, exists, load, profile_number, read_profile, split_ids  # noqa: E402
 
-PLAIN = 'plain light-grey seamless studio background, even soft lighting'
+# A plain backdrop keeps references clean for Flow, but a white photo-studio look pushes image models
+# toward photographs, so references use the house lighting on a plain coloured backdrop.
+PLAIN = ('plain softly blurred teal-blue studio backdrop, lit with the same bright warm high-key light, rim light and '
+         'slight bloom as the style frame')
+MATCH = ('The first attached image is the style reference: match its 3D render look exactly (skin, hair, materials, '
+         'lighting and colours) and change only the subject.')
 FRAME = ('Vertical 9:16 frame. Keep the main action in the upper two-thirds and leave the area just below '
          'the centre free of important detail (captions go there).')
 NO_TEXT = 'No captions, no subtitles, no watermark, no logos or text unless written in quotes above.'
@@ -39,9 +44,10 @@ def box(done):
     return '[x]' if done else '[ ]'
 
 
-def ref_prompts(a, style):
+def ref_prompts(a, style, has_style_ref=False):
     """(file key, title, prompt) for each image an asset needs."""
-    d, s = a['description'], style
+    d = a['description']
+    s = f'{MATCH} {style}' if has_style_ref else style
     kind = a['kind']
     if kind == 'style':
         scene = a.get('notes') or 'a person at a table holding one warm-coloured object, in a simple room'
@@ -143,7 +149,7 @@ def main():
     L += ['## 1. Style frame and references (make these first)', '']
     for x in sorted(assets, key=lambda r: list(('style', 'character', 'set', 'prop')).index(r['kind'])
                     if r['kind'] in ('style', 'character', 'set', 'prop') else 9):
-        for key, what, prompt in ref_prompts(x, render_text):
+        for key, what, prompt in ref_prompts(x, render_text, bool(style and style.get('file'))):
             rel = x.get(key) or f'refs/{x["id"]}{"_2" if key == "file2" else ""}.png'
             done = exists(folder, rel)
             todo_refs += not done

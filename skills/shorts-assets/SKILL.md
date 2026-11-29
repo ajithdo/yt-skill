@@ -4,7 +4,7 @@ description: Make every visual for a Short before any video is generated - a loc
 license: MIT
 allowed-tools: Bash, Read, Write, Edit, AskUserQuestion
 metadata:
-  version: "0.3.0"
+  version: "0.3.1"
 ---
 
 # Shorts assets: references first, video last
@@ -47,6 +47,8 @@ How to write descriptions so they stay consistent:
 | Character (25–60 words) | Age, build, skin tone, face shape, eyes, hair colour and style, each garment with its exact colour, shoes, one distinguishing detail (glasses, freckles, a cap) | Expression, pose, action, camera; vague words like "normal" or "beautiful" |
 | Set | The place, layout, materials, light, time of day, colours | People, camera angle |
 | Prop | Shape, material, exact colour, size cue, any label text in quotes. The story object gets the accent colour | Hands, background |
+
+Reference images use a plain teal-blue backdrop with the house lighting, not a white photo studio: a white studio backdrop makes image models produce stock photos. Always attach the approved style frame as the first image.
 
 **Brand prop (every video):** the channel's name on an object inside the scene, not a corner watermark, as the playbook says. Keep it in the library as `PROP_brand_…` (for example `PROP_brand_tee`: a plain T-shirt printed with the channel name in quotes, or a mug or sign). Put it in at least one shot of every Short, worn by a character or sitting in the set. `check_assets.py` warns when a Short has no brand prop or no shot uses it.
 

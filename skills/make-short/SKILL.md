@@ -4,7 +4,7 @@ description: End-to-end pipeline for one original curiosity-driven animated YouT
 license: MIT
 allowed-tools: Bash, Read, Write, Edit, WebSearch, WebFetch, AskUserQuestion
 metadata:
-  version: "0.3.0"
+  version: "0.3.1"
 ---
 
 # Make a Short (full pipeline)

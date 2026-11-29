@@ -4,7 +4,7 @@ description: Turn an approved Shorts script into a shot-by-shot storyboard (one 
 license: MIT
 allowed-tools: Bash, Read, Write, Edit, AskUserQuestion
 metadata:
-  version: "0.3.0"
+  version: "0.3.1"
 ---
 
 # Shorts storyboard
