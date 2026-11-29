@@ -2,16 +2,20 @@
 """Render a Short (animatic or final) from a production folder with FFmpeg.
 
 Reads from <folder> (production/<slug>/):
-  shots.csv      shot,narration,asset,motion,start,end,notes   (from shorts-storyboard)
+  shots.csv      shot,narration,asset,motion,start,end,notes[,keyframe,clip_start,...]  (shorts-storyboard)
   voice.wav      voiceover (tts.py or your own recording)
   words.json     word timings aligned to the script (captions.py --script)
   captions.ass   burned-in captions (captions.py)
 Optional: --music track.mp3 (looped, ducked under the voice, faded out).
 
 Each shot starts when its first narration word is spoken, so pictures change on the words.
-Missing assets become labelled placeholder cards, so you can render an animatic before any
-visuals exist and check pacing. Still images get a gentle zoom or pan ("motion" column).
-Writes animatic.mp4 if any asset is missing, otherwise final.mp4, plus timeline.csv.
+Each shot shows the first file that exists: its asset (often a video clip), else its keyframe
+(a still), else a labelled placeholder card. So you can render an animatic before any visuals
+exist, again once the keyframes are made, and finally with the clips.
+Still images get a gentle zoom or pan ("motion" column). Video clips start at clip_start seconds;
+when clip_start is blank, a shot continues from where the previous use of the same clip stopped,
+so one 8 s clip can feed several shots. motion "punch-in" on a clip crops in 1.25x for a closer framing.
+Writes animatic.mp4 if any planned file is missing, otherwise final.mp4, plus timeline.csv.
 
 Requires ffmpeg/ffprobe (with libass) and Pillow.
 Usage:  python assemble.py production/001-slug [--music music/track.mp3] [--out final.mp4]
@@ -187,30 +191,52 @@ def main():
     timeline, method = plan_timing(shots, words, voice_dur, a.tail)
 
     tmp = Path(tempfile.mkdtemp(prefix='assemble-'))
-    parts, placeholders = [], 0
+    parts, placeholders, fallbacks, sources = [], 0, 0, []
+    clip_pos = {}  # video file -> where its previous use stopped (s)
     try:
         for i, (s, (st, en)) in enumerate(zip(shots, timeline), 1):
             dur = max(0.3, en - st)
             frames = max(1, round(dur * a.fps))
-            asset = (folder / s['asset']).resolve() if (s.get('asset') or '').strip() else None
+            cell = lambda k: (s.get(k) or '').strip()  # noqa: E731
+            asset = (folder / cell('asset')).resolve() if cell('asset') else None
+            keyframe = (folder / cell('keyframe')).resolve() if cell('keyframe') else None
             out = tmp / f'shot{i:03d}.mp4'
             enc = ['-c:v', 'libx264', '-preset', a.preset, '-crf', str(a.crf), '-pix_fmt', 'yuv420p', '-an']
-            if not asset or not asset.is_file():
+            motion, offset = cell('motion') or 'none', None
+            if asset and asset.is_file():
+                source = 'asset'
+            elif keyframe and keyframe.is_file():
+                source, asset = 'keyframe', keyframe
+                fallbacks += bool(cell('asset'))
+                if motion.lower() == 'punch-in':
+                    motion = 'zoom-in'
+            else:
+                source = 'placeholder'
                 placeholders += 1
                 img = tmp / f'placeholder{i:03d}.png'
                 placeholder(img, s.get('shot') or i, s.get('notes', ''), s.get('narration', ''))
                 asset, motion = img, 'none'
-            else:
-                motion = s.get('motion', 'none')
             if asset.suffix.lower() in IMAGE_EXT:
                 run(['ffmpeg', '-y', '-v', 'error', '-i', str(asset), '-vf', zoompan_filter(motion, frames, a.fps),
                      '-frames:v', str(frames), *enc, str(out)])
             else:
-                vf = (f'scale={W}:{H}:force_original_aspect_ratio=increase,crop={W}:{H},fps={a.fps},setsar=1,'
+                offset = float(cell('clip_start')) if cell('clip_start') else clip_pos.get(asset, 0.0)
+                clip_pos[asset] = offset + dur
+                length = duration(asset)
+                if offset > length - 0.1:
+                    print(f'  ! shot {i}: clip_start {offset:.2f}s is past the end of {asset.name} '
+                          f'({length:.2f}s); using its last frame.', flush=True)
+                    offset = max(0.0, length - 0.1)
+                crop = 'crop=iw/1.25:ih/1.25,' if motion.lower() == 'punch-in' else ''
+                vf = (f'{crop}scale={W}:{H}:force_original_aspect_ratio=increase,crop={W}:{H},fps={a.fps},setsar=1,'
                       f'tpad=stop_mode=clone:stop_duration={dur:.3f}')
-                run(['ffmpeg', '-y', '-v', 'error', '-i', str(asset), '-vf', vf, '-frames:v', str(frames), *enc, str(out)])
+                run(['ffmpeg', '-y', '-v', 'error', '-ss', f'{offset:.3f}', '-i', str(asset), '-vf', vf,
+                     '-frames:v', str(frames), *enc, str(out)])
             parts.append(out)
-            print(f'  shot {i:>2}: {st:6.2f}-{en:6.2f}s  {asset.name}', flush=True)
+            used = {'asset': cell('asset'), 'keyframe': cell('keyframe')}.get(source, '')
+            sources.append((source, used, offset))
+            at = f' @{offset:.2f}s' if offset is not None else ''
+            print(f'  shot {i:>2}: {st:6.2f}-{en:6.2f}s  {source:<11} {asset.name}{at}', flush=True)
 
         listing = tmp / 'list.txt'
         listing.write_text(''.join(f"file '{p.as_posix()}'\n" for p in parts), encoding='utf-8')
@@ -218,7 +244,7 @@ def main():
         run(['ffmpeg', '-y', '-v', 'error', '-f', 'concat', '-safe', '0', '-i', str(listing), '-c', 'copy', str(video)])
         total = duration(video)
 
-        name = a.out or ('animatic.mp4' if placeholders else 'final.mp4')
+        name = a.out or ('animatic.mp4' if placeholders or fallbacks else 'final.mp4')
         cmd = ['ffmpeg', '-y', '-v', 'error', '-i', str(video), '-i', str(voice)]
         use_caps = not a.no_captions and (folder / a.captions).is_file()
         vchain = f'[0:v]ass={a.captions}[v]' if use_caps else '[0:v]null[v]'
@@ -238,12 +264,14 @@ def main():
 
         with (folder / 'timeline.csv').open('w', newline='', encoding='utf-8') as f:
             w = csv.writer(f)
-            w.writerow(['shot', 'start', 'end', 'duration', 'asset', 'narration'])
-            for s, (st, en) in zip(shots, timeline):
-                w.writerow([s.get('shot'), f'{st:.2f}', f'{en:.2f}', f'{en - st:.2f}', s.get('asset'), s.get('narration')])
+            w.writerow(['shot', 'start', 'end', 'duration', 'asset', 'source', 'clip_start', 'narration'])
+            for s, (st, en), (src, used, off) in zip(shots, timeline, sources):
+                w.writerow([s.get('shot'), f'{st:.2f}', f'{en:.2f}', f'{en - st:.2f}', used, src,
+                            '' if off is None else f'{off:.2f}', s.get('narration')])
         avg = total / len(shots)
         print(f'\nWrote {folder / name}: {total:.1f} s, {len(shots)} shots (avg {avg:.2f} s/shot), '
-              f'{placeholders} placeholder(s), timing by {method}, captions {"on" if use_caps else "off"}, '
+              f'{placeholders} placeholder(s), {fallbacks} keyframe(s) standing in for missing clips, '
+              f'timing by {method}, captions {"on" if use_caps else "off"}, '
               f'music {"on" if a.music else "off"}. Timeline saved to timeline.csv.')
     finally:
         if a.keep_temp:

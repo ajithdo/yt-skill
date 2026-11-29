@@ -11,7 +11,8 @@ It teaches Claude the **format** (measured from real Shorts), never the **conten
 | "Make me a Short" / "next video" | `make-short` | The full pipeline below, with checkpoints for your approval |
 | "Give me 10 video ideas" | `shorts-ideas` | Ideas that passed checks for visual payoff, stakes, originality and facts, added to `content-ideas/ideas-backlog.md` |
 | "Write the script for idea 7" | `shorts-script` | A fact-checked narration with sources, 3 titles, 5 hook options and length checks |
-| "Storyboard it" | `shorts-storyboard` | A shot list (one shot per caption phrase), `shots.csv`, and image/video prompts or Blender scene notes in a consistent style |
+| "Storyboard it" | `shorts-storyboard` | A shot list (one shot per caption phrase), `shots.csv`, the cast/sets/props list (`assets.csv`) and a credit-budgeted clip plan (`clips.csv`) |
+| "Make the characters and backgrounds first" / "make the keyframes" | `shorts-assets` | Locked descriptions and reference images for the style, every character, set and prop; one keyframe per shot built from them; review boards Claude checks for consistency; Google Flow prompts with file names; then only the planned video clips. Sorts your Flow downloads too |
 | "Do the voiceover and captions" / "render the animatic" | `shorts-produce` | AI voice (Kokoro, free and local) or your own; word-timed captions; a timed animatic with placeholder cards; the final 1080x1920 render with ducked music |
 | "Get it ready to upload" | `shorts-package` | Title, description with sources, hashtags, pinned comment, cover frame and AI-disclosure advice |
 | "How are my Shorts doing?" (with a Studio export) | `shorts-performance` | Hook, retention and conversion signals per video and per series, plus next steps |
@@ -51,11 +52,20 @@ Everything is free and runs locally, except the optional Gemini key.
 | For | Needs |
 |---|---|
 | Ideas, scripts, storyboards, packaging | Nothing beyond Claude Code (web search is used for fact checks) |
+| References, keyframes, boards | Python 3 + Pillow (FFmpeg for frames from clips); an image/video tool such as Google Flow |
 | Voiceover, captions, rendering | Python 3.10+, FFmpeg (with libass), and `pip install "kokoro>=0.9.4" soundfile faster-whisper pillow`; espeak-ng for Kokoro. Models (~0.8 GB) download on first use |
 | Competitor analysis | yt-dlp, Deno, FFmpeg, Pillow; optional free Gemini API key. Windows setup: `skills/analyze-shorts/scripts/setup-windows.ps1` |
 | Performance reports | A YouTube Studio CSV export |
 
-**Visuals are made by you** in Blender, an AI image or video tool, or a mix. The storyboard gives you the shot list, prompts and file names. Until the assets exist, the animatic shows placeholder cards.
+**Visuals are made in your image/video tool** (Google Flow by default, or Blender). `shorts-assets` works references-first so the video stays consistent:
+
+1. **Style frame:** one image that fixes the channel's look. It is attached to every image of every video.
+2. **References:** each character (full body + face close-up, then a Flow Character for `@Name`), each empty set, each prop.
+3. **Keyframes:** one still per shot, built from the references, with the same locked descriptions pasted into every prompt by `make_prompts.py`.
+4. **Review:** `boards.py` makes contact sheets; Claude opens them and flags any shot where a face, outfit, colour or set has drifted. A keyframe animatic lets you judge the whole Short before spending video credits.
+5. **Clips:** only the planned clips, each animated from its keyframe. One 8 s clip feeds several shots through `clip_start` offsets and `punch-in`, which keeps credits low (about 40–60 per Short with Veo 3.1 Lite).
+
+Until a file exists, the animatic shows the next best thing: the keyframe, or a labelled placeholder card. Drop downloads with random names into `inbox/` and Claude files them by looking at them.
 
 ## Project layout it creates
 
@@ -65,9 +75,14 @@ content-ideas/ideas-backlog.md
 production/
   log.csv                      # every video's stage, so you can "continue <slug>"
   001-short-title/
-    script.md  storyboard.md  shots.csv  prompts.md
+    script.md  storyboard.md  shots.csv  assets.csv  clips.csv  prompts.md  asset-status.md
+    refs/      # reference images: characters, sets, props
+    assets/    # kf01.png… keyframes, clip_A.mp4… clips
+    boards/    # review contact sheets
+    inbox/     # drop Flow downloads here
     voice.wav  words.json  captions.ass  timeline.csv
-    assets/    animatic.mp4  final.mp4  package.md
+    animatic.mp4  final.mp4  package.md
+library/                       # channel-wide style frame, brand prop, recurring characters + library.csv
 analytics/report-YYYY-MM-DD.md
 research/video-analysis/       # analyze-shorts output (keep private)
 ```

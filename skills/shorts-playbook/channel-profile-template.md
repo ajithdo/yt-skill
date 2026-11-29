@@ -25,7 +25,11 @@
 - **Style words** (used in every image prompt):
 - **Accent colour for the story object:**
 - **Background palette:**
-- **Recurring character(s)** (one paragraph each, reused verbatim in prompts):
+- **Style frame:** library/STYLE_house.png (made once, attached to every image; its description is the `STYLE_house` row in library/library.csv)
+- **Recurring character(s):** kept in library/library.csv as CHAR_ rows (25–60 word locked description + 2 reference images each)
+- **AI video tool and plan:** e.g. Google Flow on Google AI Pro (1,000 credits a month + 50 a day)
+- **Default video model:** veo-3.1-lite
+- **Flow credits per Short:** 60
 
 ## Voice & sound
 - **Voice:** my own recording / Kokoro voice (e.g. am_michael) at speed 1.0

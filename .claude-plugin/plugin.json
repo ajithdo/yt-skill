@@ -1,7 +1,7 @@
 {
   "name": "shorts-studio",
-  "version": "0.2.0",
-  "description": "Make original, curiosity-driven animated YouTube Shorts with Claude: research competitors, generate validated ideas, write fact-checked scripts, storyboard with visual prompts, AI voiceover, word-timed captions, animatic and final render, upload package, and performance reports.",
+  "version": "0.3.0",
+  "description": "Make original, curiosity-driven animated YouTube Shorts with Claude: research competitors, generate validated ideas, write fact-checked scripts, storyboard, generate and approve every character, background and prop as reference images before any video (Google Flow prompts, review boards, credit budget), consistent keyframes, AI voiceover, word-timed captions, animatic and final render, upload package, and performance reports.",
   "author": {
     "name": "ajithdo"
   },
@@ -9,15 +9,19 @@
   "repository": "https://github.com/ajithdo/yt-skill",
   "license": "MIT",
   "keywords": [
-    "youtube",
-    "shorts",
-    "video",
+    "captions",
+    "character-consistency",
+    "competitor-analysis",
+    "content-creation",
+    "ffmpeg",
+    "google-flow",
+    "keyframes",
     "scriptwriting",
+    "shorts",
     "storyboard",
     "tts",
-    "captions",
-    "ffmpeg",
-    "competitor-analysis",
-    "content-creation"
+    "veo",
+    "video",
+    "youtube"
   ]
 }

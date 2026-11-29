@@ -32,3 +32,9 @@ analytics/
 channel-profile.md
 *.wav
 *.ass
+
+# user project folders (if the project is ever kept in git)
+library/
+refs/
+inbox/
+boards/

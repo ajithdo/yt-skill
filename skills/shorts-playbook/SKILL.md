@@ -4,7 +4,7 @@ description: The evidence-based format rules for curiosity-driven animated YouTu
 license: MIT
 allowed-tools: Read, Write, Edit, AskUserQuestion
 metadata:
-  version: "0.2.0"
+  version: "0.3.0"
 ---
 
 # Shorts playbook
@@ -24,6 +24,8 @@ Every production skill reads `channel-profile.md` from the project root. If it i
    - visual method (Blender, AI images, AI video or mixed);
    - voice (own voice or AI voice).
 2. Fill the rest with sensible defaults from the playbook, marked `(default)`.
+   - For AI visuals (Google Flow), also fill the plan, `Flow credits per Short` (default 60) and `Default video model` (default `veo-3.1-lite`).
+   - Create `library/library.csv` with the `STYLE_house` row (description from playbook section 5), so every video shares one look. The style frame image itself is made in the first video's references stage.
 3. Save `channel-profile.md` at the project root and show the user a short summary. Tell them they can edit it any time.
 
 ## Reviewing an idea or script

@@ -4,7 +4,7 @@ description: Produce a YouTube Short from its storyboard - AI or recorded voiceo
 license: MIT
 allowed-tools: Bash, Read, Write, Edit, AskUserQuestion
 metadata:
-  version: "0.2.0"
+  version: "0.3.0"
 ---
 
 # Shorts produce
@@ -59,11 +59,17 @@ python "SKILL_DIR/scripts/assemble.py" production/<slug>
 - **Shot timings** are saved to `timeline.csv`. The user can use them to time animations in Blender or AI video tools.
 - **Review with the user:** check the pacing (playbook target: about 1–1.5 s per shot), the caption readability and whether the ending lands. Fix the script or storyboard now, while it's cheap.
 
-### 4. Visuals, made by the user
+### 4. Visuals (the `shorts-assets` skill)
 
-The user makes the assets listed in `prompts.md` and saves them under the file names in `shots.csv` (`assets/shot01.png`, `assets/shot05.mp4`, …).
+References, keyframes and clips are made with `SKILL_DIR/../shorts-assets/SKILL.md`. `assemble.py` shows, for each shot, the first file that exists:
+1. its `asset` (usually a video clip);
+2. its `keyframe` (a still);
+3. a placeholder card.
+
+So rerun step 3 at any point to see progress:
 - **Still images** get a gentle zoom or pan from the `motion` column.
-- **Video clips** are cropped to 9:16. If a clip is shorter than its shot, the last frame is held.
+- **Video clips** are cropped to 9:16 and start at `clip_start` seconds. When `clip_start` is blank, the shot continues where the previous use of the same clip stopped, so one 8 s clip can feed several shots. `motion` = `punch-in` crops in 1.25× for a closer framing. If a clip runs out before its shot ends, the last frame is held.
+- **`timeline.csv`** records which file and clip offset each shot used.
 
 ### 5. Final render → `final.mp4`
 
@@ -73,7 +79,7 @@ python "SKILL_DIR/scripts/assemble.py" production/<slug> --music "<licensed trac
 
 - **Music:** the track is looped, set to `--music-db` (default −20 dB), ducked under the voice with a sidechain compressor, and faded out at the end. Without `--music`, the video has the voice only.
 - **Output format:** H.264 + AAC, 1080x1920, 30 fps, loudness normalised to about −14 LUFS.
-- **File name:** it writes `final.mp4` only when every asset exists; otherwise it writes `animatic.mp4` again.
+- **File name:** it writes `final.mp4` only when every planned file exists; if any shot is on a placeholder, or a keyframe is standing in for a missing clip, it writes `animatic.mp4` again.
 - **Afterwards:** set `status=rendered` in `production/log.csv`.
 
 ### 6. Sound effects (optional)

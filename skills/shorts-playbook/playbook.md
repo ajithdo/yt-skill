@@ -57,6 +57,24 @@ What worked best in the batch (HYPOTHESIS):
 
 ## 5. Visual grammar
 
+**The house look (same type of video, your own world).** The format and the *kind* of look are free to borrow: stylised 3D CGI people and objects, tabletop macro shots, x-ray cutaways, fast cuts and colour-coded overlays. Characters, sets, stories and branding must be your own.
+
+Default `STYLE_house` description, used in every image prompt (see `shorts-assets`):
+
+> Stylised semi-realistic 3D CGI animation render, smooth clean skin shading with a soft subsurface glow, slightly large expressive eyes, simplified realistic proportions, crisp detailed materials, soft diffuse studio lighting with a gentle rim light, shallow depth of field, clean uncluttered sets with few props. Palette: muted cool teal-grey surroundings with one warm accent colour on the story object.
+
+**Shot types that define the look:**
+- wide establishing → medium → macro close-up of hands or the object;
+- x-ray or cutaway views of insides;
+- a top-down tabletop view;
+- a POV from inside an object;
+- a reaction close-up for the ending.
+
+**Consistency:**
+- Make one style frame and reuse it for every image of every video.
+- Make each character, set and prop as a reference image before any shot.
+- Build every shot's keyframe from those references (`shorts-assets`).
+
 - **One picture per caption phrase** (2–4 words). Cut about every **1–1.5 s**.
 - **Open each new scene** with one wide establishing shot, then go close.
 - **Characters:** semi-realistic, slightly stylised 3D people with expressive eyes. Keep backgrounds simple.

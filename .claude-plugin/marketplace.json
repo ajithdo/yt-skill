@@ -9,13 +9,14 @@
   "plugins": [
     {
       "name": "shorts-studio",
-      "description": "Ideas, scripts, storyboards, voiceover, captions, rendering, packaging and analytics for original animated YouTube Shorts, plus competitor Shorts analysis.",
+      "description": "Ideas, scripts, storyboards, consistent characters/backgrounds/props and keyframes before video, Google Flow prompts, voiceover, captions, rendering, packaging and analytics for original animated YouTube Shorts, plus competitor Shorts analysis.",
       "author": {
         "name": "ajithdo"
       },
       "source": "./",
       "category": "productivity",
-      "homepage": "https://github.com/ajithdo/yt-skill"
+      "homepage": "https://github.com/ajithdo/yt-skill",
+      "version": "0.3.0"
     }
   ]
 }

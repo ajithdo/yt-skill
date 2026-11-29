@@ -1,10 +1,10 @@
 ---
 name: shorts-storyboard
-description: Turn an approved Shorts script into a shot-by-shot storyboard (one shot per caption phrase), a shots.csv for automatic assembly, and ready-to-use visual prompts or Blender scene notes in the channel's consistent style, with overlays, sound effects and music cues. Use when the user wants a storyboard, shot list, scene plan, CGI plan or image/video-generation prompts for a Short.
+description: Turn an approved Shorts script into a shot-by-shot storyboard (one shot per caption phrase) with camera, overlays, sound and music cues; a shots.csv for automatic assembly; the cast/sets/props list (assets.csv) that every shot draws from; and a credit-budgeted plan of which shots become AI video clips (clips.csv). Use when the user wants a storyboard, shot list, scene plan or CGI plan for a Short.
 license: MIT
 allowed-tools: Bash, Read, Write, Edit, AskUserQuestion
 metadata:
-  version: "0.2.0"
+  version: "0.3.0"
 ---
 
 # Shorts storyboard
@@ -16,18 +16,27 @@ metadata:
 All go in `production/<slug>/`:
 
 1. **`storyboard.md`:** the human-readable plan.
-2. **`shots.csv`:** read by `shorts-produce/scripts/assemble.py`. Exact columns:
+2. **`shots.csv`:** read by `shorts-produce/scripts/assemble.py` and the `shorts-assets` scripts. Exact columns:
    ```
-   shot,narration,asset,motion,start,end,notes
+   shot,narration,asset,motion,start,end,notes,camera,overlay,refs,keyframe,clip_start
    ```
    - `shot`: 1, 2, 3…
    - `narration`: the exact narration words this shot covers, copied from the narration block in order. Together the rows must cover the whole narration with no gaps or overlaps. Leave it blank only for a final silent picture.
-   - `asset`: the file the shot will use, for example `assets/shot01.png` or `assets/shot05.mp4`. It doesn't need to exist yet; missing files become labelled placeholder cards in the animatic.
-   - `motion`: `zoom-in`, `zoom-out`, `pan-left`, `pan-right`, `pan-up`, `pan-down` or `none`, for still images.
+   - `notes`: what we see, in one sentence (the action). It goes into the keyframe prompt and onto placeholder cards.
+   - `camera`: shot size, angle and lens, for example `Wide establishing shot at eye level` or `Macro close-up, shallow depth of field`.
+   - `overlay`: graphics drawn on the picture, in the playbook's colour code, with any text in quotes, for example `yellow measurement line labelled "7 STOREYS"`. Blank if none.
+   - `refs`: the IDs from `assets.csv` that appear in the shot, separated by `;`, characters first.
+   - `keyframe`: the still for this shot: `assets/kf01.png`, `assets/kf02.png`… Every shot has one.
+   - `asset`: only for shots that play a video clip, the clip file from `clips.csv`, for example `assets/clip_A.mp4`. Blank for still shots.
+   - `motion`: for stills, `zoom-in`, `zoom-out`, `pan-left`, `pan-right`, `pan-up`, `pan-down` or `none`. For clip shots, blank or `punch-in` (a 1.25× closer crop of the same footage).
+   - `clip_start`: seconds into the clip. Leave it blank to continue from where the previous use of that clip stopped.
    - `start` and `end`: leave blank. Timing comes from the voiceover's word timestamps. Fill them only to force a timing, in seconds.
-   - `notes`: a short description; it appears on placeholder cards.
-   - Write it as proper CSV: wrap any cell that contains a comma or quote in double quotes, for example `"You see, every step"`.
-3. **`prompts.md`:** what the user needs to make each asset with their visual method.
+   - Write it as proper CSV: wrap any cell that contains a comma or quote in double quotes, and double any quote inside, for example `"red label ""8 MONTHS"""`.
+3. **`assets.csv`:** every character, set and prop the shots use, plus the house style, each with a locked description. See `SKILL_DIR/../shorts-assets/SKILL.md` for the columns and how to write descriptions. Reuse IDs from `library/library.csv` where they fit.
+4. **`clips.csv`:** which shots become AI video clips, within the profile's credit budget. Columns and the budget rule are in the `shorts-assets` SKILL.md. If the visual method is Blender, or there is no video budget, leave it out: every shot is then a still with motion.
+5. **`prompts.md`:**
+   - AI visuals: don't write it by hand. Run `python "SKILL_DIR/../shorts-assets/scripts/make_prompts.py" production/<slug>`.
+   - Blender: write the scene notes described below.
 
 ## How to cut the script into shots
 
@@ -53,28 +62,39 @@ All go in `production/<slug>/`:
 
 ```markdown
 # Storyboard: <title>
-Style bible: <style words from the profile> | Accent: <colour> | Characters: <names>
+Style: <STYLE_ id> | Accent: <colour> | Cast: <CHAR_ ids> | Sets: <SET_ ids> | Clips: <n> (<credits> credits)
 
-| # | Narration | Shot (size/angle/lens) | What we see | Overlay / on-screen text | SFX | Music |
-|---|---|---|---|---|---|---|
+| # | Narration | Camera | What we see | Refs | Still or clip | Overlay / on-screen text | SFX | Music |
+|---|---|---|---|---|---|---|---|---|
 ```
 
-## prompts.md: depends on the visual method in the profile
+## Planning for consistent AI visuals
 
-- **Style prefix:** write it once and reuse it verbatim in every prompt. It includes the profile's style words, lighting, lens and colour rules, and the vertical 9:16 format.
-- **Character sheets:** one fixed paragraph per recurring character (age, build, hair, clothes, colours), reused verbatim so they stay consistent.
-- **AI images:** one prompt per shot (style prefix + subject + action + camera + overlay note). Say which overlays to add later in the editor rather than asking the model to draw text.
-- **AI video:** the image prompt plus a 1-line motion prompt (camera move + subject motion, 1–3 s).
-- **Blender:** per scene, list the props and models, materials (accent object emissive or saturated), lighting (soft area lights, slight rim), camera (focal length, depth of field), motion, and which shots share a scene, so each scene is built once and rendered from several cameras.
+- **Reuse sets:** a Short usually needs only 2–4 sets and 1–3 characters. Fewer assets mean fewer things that can drift.
+- **One keyframe per shot,** built from the references. Close-ups of hands and objects are keyframes too: give them the prop's ID in `refs`.
+- **Pick clips for motion that carries meaning:** pouring, falling, machines moving, the reveal, a reaction. Let one 8 s clip feed 2–4 shots: a wide, a `punch-in`, and a later moment via `clip_start`. Keep the rest as stills with zoom or pan; Zack-style pacing cuts every 1–1.5 s, so stills don't feel static.
+- **First frames:** the shot that opens a clip is the clip's start frame (`first_frame` in `clips.csv` = that shot's keyframe).
+
+## Blender notes (when the visual method is Blender)
+
+- Per scene, list the props and models, materials (accent object emissive or saturated), lighting (soft area lights, slight rim), camera (focal length, depth of field), motion, and which shots share a scene, so each scene is built once and rendered from several cameras.
 - **Free asset sources** where they fit: CC0 models and textures (e.g. Poly Haven), or the asset browser of the user's tool. Remind the user to keep a licence note for every asset.
 
 ## Steps
 
-1. Read the script and profile, and draft the shot list.
+1. Read the script, the profile and `library/library.csv` (if any), and draft the shot list.
 2. Check that the `narration` cells, joined in order, exactly reproduce the narration block. Fix any gaps.
-3. Write `storyboard.md`, `shots.csv` and `prompts.md`. Set `status=storyboard` in `production/log.csv`.
-4. Tell the user the shot count, the number of distinct scenes or assets to build, and a rough effort estimate (simple stills vs animated shots).
-5. Offer the animatic next: `shorts-produce` can render a timed preview with placeholders plus voice and captions before any visuals are made.
+3. Write `storyboard.md`, `shots.csv`, `assets.csv` and `clips.csv`. Then run:
+   ```bash
+   python "SKILL_DIR/../shorts-assets/scripts/check_assets.py" production/<slug>
+   ```
+   Fix its errors. For AI visuals, also run `make_prompts.py` as above.
+4. Set `status=storyboard` in `production/log.csv`.
+5. Tell the user:
+   - the shot count;
+   - the characters, sets and props to make (and which come from the library);
+   - the clips and their credit total.
+6. Offer the animatic next: `shorts-produce` can render a timed preview with placeholders plus voice and captions before any visuals are made. Then `shorts-assets` makes the references and keyframes.
 
 ## Rules
 
