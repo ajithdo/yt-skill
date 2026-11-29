@@ -43,7 +43,7 @@ How to write descriptions so they stay consistent:
 
 | Kind | Include | Leave out |
 |---|---|---|
-| Style | Medium and realism level, proportions and eye size, skin, lighting, lens and depth of field, then a "Not …" sentence naming the looks to avoid on both sides (photoreal, photo, cartoon, Pixar, anime). Add a final `Palette: …` sentence for scene colours; it's left out of plain-background references. Start from the playbook's house style (section 5). | Subjects, actions; words like "stylised", "cute" or "expressive eyes", which pull models toward cartoons |
+| Style | Medium and realism level, proportions and eye size, skin, lighting, lens and depth of field, then a "Not …" sentence naming the looks to avoid on both sides (photoreal, photo, cartoon, Pixar, anime). End with `Palette: …` (scene colours) and `Camera: …` (framing, depth of field); everything from `Palette:` on is left out of plain-background references, so full-body references stay full-body. Start from the playbook's house style (section 5). | Subjects, actions; words like "stylised", "cute" or "expressive eyes", which pull models toward cartoons |
 | Character (25–60 words) | Age, build, skin tone, face shape, eyes, hair colour and style, each garment with its exact colour, shoes, one distinguishing detail (glasses, freckles, a cap) | Expression, pose, action, camera; vague words like "normal" or "beautiful" |
 | Set | The place, layout, materials, light, time of day, colours | People, camera angle |
 | Prop | Shape, material, exact colour, size cue, any label text in quotes. The story object gets the accent colour | Hands, background |
