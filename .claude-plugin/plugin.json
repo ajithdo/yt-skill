@@ -1,0 +1,21 @@
+{
+  "name": "shorts-analyzer",
+  "version": "0.1.0",
+  "description": "Study a batch of YouTube Shorts from any channel: frames, captions, metadata and Gemini audio notes, contact sheets, stats, and an evidence-labelled comparison of what top performers do differently.",
+  "author": {
+    "name": "ajithdo"
+  },
+  "homepage": "https://github.com/ajithdo/yt-skill",
+  "repository": "https://github.com/ajithdo/yt-skill",
+  "license": "MIT",
+  "keywords": [
+    "youtube",
+    "shorts",
+    "competitor-analysis",
+    "video",
+    "research",
+    "yt-dlp",
+    "ffmpeg",
+    "gemini"
+  ]
+}

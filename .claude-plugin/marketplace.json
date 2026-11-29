@@ -1,0 +1,21 @@
+{
+  "name": "yt-skill",
+  "metadata": {
+    "description": "Analyse competitor YouTube Shorts with Claude: frames, audio notes, stats and a comparison report."
+  },
+  "owner": {
+    "name": "ajithdo"
+  },
+  "plugins": [
+    {
+      "name": "shorts-analyzer",
+      "description": "Study a batch of YouTube Shorts and work out what the top performers do differently.",
+      "author": {
+        "name": "ajithdo"
+      },
+      "source": "./",
+      "category": "productivity",
+      "homepage": "https://github.com/ajithdo/yt-skill"
+    }
+  ]
+}
