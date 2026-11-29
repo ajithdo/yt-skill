@@ -53,7 +53,7 @@ All go in `production/<slug>/`:
   - thought bubbles;
   - prop labels.
 - **Colour:** keep the story object in the profile's accent colour, against muted or cool surroundings.
-- **Brand:** put the channel's mark on one prop, a T-shirt or a sign in at least one shot.
+- **Brand:** put the library's `PROP_brand_…` prop (the channel name on a T-shirt, mug or sign) in the `refs` of at least one shot, ideally a shot that is on screen for a while.
 - **Last shot:** the picture ending from the script. Hold it 1–2 s after the last word.
 - **Sound effects** on physical actions and on overlay pop-ins.
 - **Music:** one bed for the whole video. Mark any planned drop before the reveal and the return.

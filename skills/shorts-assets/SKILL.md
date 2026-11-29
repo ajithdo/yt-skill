@@ -48,7 +48,7 @@ How to write descriptions so they stay consistent:
 | Set | The place, layout, materials, light, time of day, colours | People, camera angle |
 | Prop | Shape, material, exact colour, size cue, any label text in quotes. The story object gets the accent colour | Hands, background |
 
-Put the channel's brand on a prop (for example `PROP_brand_tee`: a plain T-shirt printed with the channel name in quotes).
+**Brand prop (every video):** the channel's name on an object inside the scene, not a corner watermark, as the playbook says. Keep it in the library as `PROP_brand_…` (for example `PROP_brand_tee`: a plain T-shirt printed with the channel name in quotes, or a mug or sign). Put it in at least one shot of every Short, worn by a character or sitting in the set. `check_assets.py` warns when a Short has no brand prop or no shot uses it.
 
 ### `shots.csv`: one row per shot (written by `shorts-storyboard`)
 

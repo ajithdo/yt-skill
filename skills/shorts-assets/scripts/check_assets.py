@@ -94,6 +94,12 @@ def main():
             except ValueError:
                 errors.append(f'Shot {n}: clip_start "{cs}" is not a number of seconds.')
                 s['clip_start'] = ''
+    brand = [i for i in by_id if i.upper().startswith('PROP_BRAND')]
+    if not brand:
+        warns.append('No brand prop. Add a PROP_brand_… row (for example a T-shirt, mug or sign printed with the '
+                     'channel name in quotes) from library/library.csv, and put it in at least one shot.')
+    elif not any(i in used_ids for i in brand):
+        warns.append(f'The brand prop ({", ".join(brand)}) is not in any shot. Add it to at least one shot\'s refs.')
     unused = [i for i in by_id if i not in used_ids and not i.startswith('STYLE_')]
     if unused:
         warns.append(f'Not used by any shot (skip making them?): {", ".join(unused)}.')
