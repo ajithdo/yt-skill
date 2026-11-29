@@ -1,15 +1,15 @@
 {
   "name": "yt-skill",
   "metadata": {
-    "description": "Analyse competitor YouTube Shorts with Claude: frames, audio notes, stats and a comparison report."
+    "description": "Claude Code plugin for making and analysing animated YouTube Shorts."
   },
   "owner": {
     "name": "ajithdo"
   },
   "plugins": [
     {
-      "name": "shorts-analyzer",
-      "description": "Study a batch of YouTube Shorts and work out what the top performers do differently.",
+      "name": "shorts-studio",
+      "description": "Ideas, scripts, storyboards, voiceover, captions, rendering, packaging and analytics for original animated YouTube Shorts, plus competitor Shorts analysis.",
       "author": {
         "name": "ajithdo"
       },

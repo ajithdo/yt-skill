@@ -24,3 +24,11 @@ index.csv
 __pycache__/
 *.pyc
 .venv/
+
+# Channel work created by the skills (keep your own content out of the plugin repo)
+production/
+content-ideas/
+analytics/
+channel-profile.md
+*.wav
+*.ass

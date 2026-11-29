@@ -1,7 +1,7 @@
 {
-  "name": "shorts-analyzer",
-  "version": "0.1.0",
-  "description": "Study a batch of YouTube Shorts from any channel: frames, captions, metadata and Gemini audio notes, contact sheets, stats, and an evidence-labelled comparison of what top performers do differently.",
+  "name": "shorts-studio",
+  "version": "0.2.0",
+  "description": "Make original, curiosity-driven animated YouTube Shorts with Claude: research competitors, generate validated ideas, write fact-checked scripts, storyboard with visual prompts, AI voiceover, word-timed captions, animatic and final render, upload package, and performance reports.",
   "author": {
     "name": "ajithdo"
   },
@@ -11,11 +11,13 @@
   "keywords": [
     "youtube",
     "shorts",
-    "competitor-analysis",
     "video",
-    "research",
-    "yt-dlp",
+    "scriptwriting",
+    "storyboard",
+    "tts",
+    "captions",
     "ffmpeg",
-    "gemini"
+    "competitor-analysis",
+    "content-creation"
   ]
 }
