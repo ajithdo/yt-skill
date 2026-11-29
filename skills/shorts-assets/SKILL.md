@@ -28,7 +28,7 @@ All paths inside them are relative to `production/<slug>/`.
 
 ```
 id,kind,name,description,file,file2,status,notes
-STYLE_house,style,House style,"Realistic 3D CGI animation render, like a modern video-game cutscene … Not a cartoon, not Pixar or Disney style … Palette: teal and grey surroundings … one saturated orange story object",../../library/STYLE_house.png,,approved,a woman at a table holding an orange mug
+STYLE_house,style,House style,"3D animated CGI render with a clearly computer-generated look, like a mid-budget video game … Not photorealistic, not a photograph, not a cartoon, not Pixar or Disney style … Palette: teal and grey surroundings … one saturated orange story object",../../library/STYLE_house.png,,approved,a woman at a table holding an orange mug
 CHAR_amma,character,Amma,"Woman in her 50s, slim, warm brown skin, oval face …",refs/CHAR_amma.png,refs/CHAR_amma_2.png,todo,
 SET_well,set,Stepwell,"Deep sandstone stepwell, stone staircases zig-zagging down seven levels …",refs/SET_well.png,,todo,
 PROP_pot,prop,Clay pot,"Round unglazed terracotta water pot, bright orange …",refs/PROP_pot.png,,todo,
@@ -43,7 +43,7 @@ How to write descriptions so they stay consistent:
 
 | Kind | Include | Leave out |
 |---|---|---|
-| Style | Medium and realism level, proportions and eye size, skin, lighting, lens and depth of field, then a "Not …" sentence naming the looks to avoid (cartoon, Pixar, anime, photo). Add a final `Palette: …` sentence for scene colours; it's left out of plain-background references. Start from the playbook's house style (section 5). | Subjects, actions; words like "stylised", "cute" or "expressive eyes", which pull models toward cartoons |
+| Style | Medium and realism level, proportions and eye size, skin, lighting, lens and depth of field, then a "Not …" sentence naming the looks to avoid on both sides (photoreal, photo, cartoon, Pixar, anime). Add a final `Palette: …` sentence for scene colours; it's left out of plain-background references. Start from the playbook's house style (section 5). | Subjects, actions; words like "stylised", "cute" or "expressive eyes", which pull models toward cartoons |
 | Character (25–60 words) | Age, build, skin tone, face shape, eyes, hair colour and style, each garment with its exact colour, shoes, one distinguishing detail (glasses, freckles, a cap) | Expression, pose, action, camera; vague words like "normal" or "beautiful" |
 | Set | The place, layout, materials, light, time of day, colours | People, camera angle |
 | Prop | Shape, material, exact colour, size cue, any label text in quotes. The story object gets the accent colour | Hands, background |
@@ -116,7 +116,7 @@ This writes `prompts.md`: every reference, keyframe and clip, in order, with the
    3. Move and rename the files (for example `mv inbox/abc.png refs/CHAR_amma.png`).
    4. Ask the user about any picture you can't place. Never overwrite an approved file without asking.
 3. Run `python "SKILL_DIR/scripts/boards.py" production/<slug> refs` and open `boards/refs-board.jpg` with Read. Review it:
-   - Is everything in one style (same render look, eyes and lighting as the style frame)? People must have realistic proportions and normal-sized eyes: big heads or huge eyes mean the image drifted to cartoon, so regenerate it with the style frame attached and the "Not a cartoon…" sentence. Props must look like 3D renders in the same style, not like photos.
+   - Is everything in one style (same render look, eyes and lighting as the style frame)? People must have realistic proportions and normal-sized eyes: big heads or huge eyes mean the image drifted to cartoon, so regenerate it with the style frame attached and the "Not a cartoon…" sentence. It must not look like a photo either: visible skin pores, fine individual hair strands or photographic lighting mean it drifted to photoreal. Props must look like 3D renders in the same style, not like photos.
    - Does each character match its description: colours of clothes, hair, skin tone and the distinguishing detail? Is it full body on a plain background?
    - Do both images of a character show the same person?
    - Are sets empty, props clean, the accent colour on the story object, and every image 9:16?

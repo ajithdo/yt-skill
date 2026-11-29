@@ -57,11 +57,11 @@ What worked best in the batch (HYPOTHESIS):
 
 ## 5. Visual grammar
 
-**The house look (same type of video, your own world).** The format and the *kind* of look are free to borrow: realistic 3D CGI people and objects (video-game-cutscene realism, never cartoon or Pixar), tabletop macro shots, x-ray cutaways, fast cuts and colour-coded overlays. Characters, sets, stories and branding must be your own.
+**The house look (same type of video, your own world).** The format and the *kind* of look are free to borrow: 3D CGI people and objects with realistic proportions but a clearly computer-generated finish (video-game look: never cartoon or Pixar, never photoreal), tabletop macro shots, x-ray cutaways, fast cuts and colour-coded overlays. Characters, sets, stories and branding must be your own.
 
-Default `STYLE_house` description, used in every image prompt (see `shorts-assets`). Words like "stylised", "cute" or "expressive eyes" make image models drift to Pixar-style cartoons, so the description says what to avoid:
+Default `STYLE_house` description, used in every image prompt (see `shorts-assets`). Words like "stylised", "cute" or "expressive eyes" make image models drift to Pixar-style cartoons, and words like "realistic" alone make them drift to photos, so the description names both looks to avoid:
 
-> Realistic 3D CGI animation render, like a modern video-game cutscene or Unreal Engine cinematic: realistic human proportions and normal-sized eyes, faces only slightly simplified, smooth slightly waxy skin with soft subsurface scattering, realistic hair and fabric with natural folds, realistic everyday objects with clean materials, bright soft global-illumination lighting with no harsh shadows, shallow depth of field with a strongly blurred background. Not a cartoon, not Pixar or Disney style, no big heads or oversized eyes, not anime, not a photograph. Palette: teal and grey surroundings, beige and light-wood surfaces, one saturated orange story object.
+> 3D animated CGI render with a clearly computer-generated look, like a mid-budget video game or a Blender animation: realistic human proportions and normal-sized eyes, simplified faces with smooth, slightly plastic skin and almost no pores or blemishes, hair modelled as soft chunky clumps rather than fine strands, plain solid-colour clothes with simple fabric folds, clean simple materials, bright soft lighting with slightly saturated colours, close framing, very shallow depth of field with a strongly blurred background. Not photorealistic, not a photograph, not a cartoon, not Pixar or Disney style, no oversized eyes or heads, not anime. Palette: teal and grey surroundings, beige and light-wood surfaces, one saturated orange story object.
 
 **Shot types that define the look:**
 - wide establishing → medium → macro close-up of hands or the object;
