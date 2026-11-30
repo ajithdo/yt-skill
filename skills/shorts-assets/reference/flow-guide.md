@@ -19,7 +19,7 @@ Sources:
 
 - **Rollover:** unused daily and monthly credits do not roll over.
 - **Per generation:** credits are charged per generation, not per request. Set outputs to **1**.
-- **Images:** the credits page lists no cost for image generation. Check the number Flow shows.
+- **Images:** the credits page lists no cost for image generation. Check the number Flow shows. Through gflow, images cost no credits (observed November 2026); Nano Banana Pro stops after roughly 70 images a day.
 
 ## Video models
 
@@ -30,7 +30,7 @@ Sources:
 | **Omni Flash 1.2**, 360p | 1 per second up to 10 s, 2 per second for 11–15 s | Same | Same | Upscaling to 1080p is free on paid plans for clips up to 10 s. Good for simple motion |
 | Veo 3.1 Fast / Quality, Omni Flash 1.1 | 20 / 100 / varies | | | **Retire 5 December 2026**. Don't plan new clips with them |
 
-Image models in Flow: Nano Banana Pro (fine control; use it for references and keyframes), Nano Banana 2.1 (fast standard) and Nano Banana 2 Lite (the free default).
+Image models in Flow: Nano Banana Pro (fine control; use it for references and keyframes), Nano Banana 2.1 (fast standard) and Nano Banana 2 Lite (the free default). Default: Nano Banana Pro; fall back to Nano Banana 2.1 only when Pro has hit its daily limit.
 
 ## Features this pipeline uses
 
@@ -45,7 +45,7 @@ Image models in Flow: Nano Banana Pro (fine control; use it for references and k
 
 ## Typical Short
 
-- **About 6–10 references,** many reused from `library/`.
+- **About 6–10 references,** made new for each Short (only the style frame and brand props come from `library/`).
 - **About 20–30 keyframes,** one per shot.
 - **4–6 Veo 3.1 Lite clips** of 8 s, each feeding 2–4 shots: 40–60 credits.
 - **Monthly capacity on Pro:** 1,000 monthly credits plus up to 50 daily credits covers roughly 15–40 Shorts a month on video credits. Your time is the real limit.

@@ -16,7 +16,7 @@ The rules every Shorts-production skill in this plugin follows.
 ## 1. Title: carries the premise
 
 - 3–8 words, usually a plain statement or "How/Why…", with one emoji at the end. Examples: "Why Revolving Doors Have Side Doors 🤔", "Researchers Discovered Crows Can Count 😮".
-- The title states the premise, so the narration doesn't have to.
+- The title states the premise, and line 1 shows the character already going after their goal (section 2).
 - Add a series tag when useful, for example "(Clever World #12)". Mark fiction as "(fable)" or "(fiction)".
 
 ## 2. Hook: start mid-scene
@@ -28,6 +28,8 @@ The rules every Shorts-production skill in this plugin follows.
 | **"If you…" / question** | What-ifs, puzzles, everyday-design reveals | "If you dropped a huge banana peel on the road, could it…?" | 3/20 |
 
 Frame 1 must *show* the first line happening. No logo intro, no title card.
+
+**Line 1 states the character's goal or premise within 3 seconds**, inside the mid-scene action, so the viewer knows what the character is trying to do. Example (Short #001): "Ravi crunched his twelfth carrot, switched off the light, and waited for his night vision." **The first seconds show real motion** (a video clip, even a macro or hands-only one) and pose a visual question. Never open on a still image repeated across the first shots.
 
 ## 3. Beat templates
 
@@ -57,11 +59,11 @@ What worked best in the batch (HYPOTHESIS):
 
 ## 5. Visual grammar
 
-**The house look (same type of video, your own world).** The format and the *kind* of look are free to borrow: 3D CGI people and objects with realistic proportions but a clearly computer-generated finish (video-game look: never cartoon or Pixar, never photoreal), tabletop macro shots, x-ray cutaways, fast cuts and colour-coded overlays. Characters, sets, stories and branding must be your own.
+**The house look (same type of video, your own world).** The format and the *kind* of look are free to borrow: 3D CGI people and objects with realistic proportions but a clearly computer-generated finish (a 2017-era video game made with stock 3D human models: never cartoon or Pixar, never photoreal), tabletop macro shots, x-ray cutaways, fast cuts and colour-coded overlays. Characters, sets, stories and branding must be your own. The style is locked per channel and stays the same in every Short; only the characters, sets and props change.
 
 Default `STYLE_house` description, used in every image prompt (see `shorts-assets`). Words like "stylised", "cute" or "expressive eyes" make image models drift to Pixar-style cartoons, and words like "realistic" alone make them drift to photos, so the description names both looks to avoid:
 
-> 3D animated CGI render with a clearly computer-generated look, like an Unreal Engine or Blender animation made with stock 3D human models: realistic adult proportions and normal-sized eyes, slightly simplified, slightly uncanny faces, smooth slightly plastic skin with a warm pink-orange tint and a soft sheen, hair modelled as chunky clumps, plain everyday clothes in solid colours, simple clean materials, bright high-key lighting with soft global illumination, a gentle rim light and slight bloom, slightly saturated colours. Not photorealistic, not a photograph, not a cartoon, not Pixar or Disney style, no oversized eyes or heads, not anime. Palette: cool teal and blue surroundings, grey and light-wood surfaces, warm orange-pink light on skin, one saturated orange story object. Camera: close-ups and macro shots, very shallow depth of field, blurred foreground objects, strongly blurred background.
+> Simple low-budget 3D CGI render that clearly looks computer-generated, made with stock 3D human models in the style of Daz3D or Poser figures with default materials and a basic default renderer: realistic adult proportions and normal-sized eyes, slightly simplified, slightly uncanny faces with a glassy, vacant stare, smooth matte plastic-like skin with no pores, hair made of video-game hair cards: thin layered ribbons with a painted strand texture and tapered, semi-transparent tips, plain everyday clothes in solid colours with a simple fabric texture, flat plain-coloured surfaces with almost no texture, dirt or wear, simplified geometry, flat soft diffuse lighting from all around with almost no shadows, the whole image bathed in a pale icy-blue colour cast, a milky haze and soft bloom over everything, bright washed-out whites, very low contrast, slightly soft focus. Not photorealistic, not a photograph, no detailed or gritty textures, not cinematic lighting, not a cartoon, not Pixar or Disney style, no oversized eyes or heads, not anime. Palette: pale sky-blue walls and cabinets, white counters, soft teal accents, warm skin, one saturated orange story object. Camera: close-ups and medium shots at eye level, background softly blurred
 
 **Shot types that define the look:**
 - wide establishing → medium → macro close-up of hands or the object;
@@ -72,13 +74,17 @@ Default `STYLE_house` description, used in every image prompt (see `shorts-asset
 
 **Consistency:**
 - Make one style frame and reuse it for every image of every video.
+- Make every reference by **editing the style frame with the smallest possible change**: swap only the subject, and keep the camera, light, colour cast and detail level.
+- Every character prompt carries the anti-cartoon clause: "normal-sized eyes, simple features, calm natural expression; not a cartoon, not Pixar, no exaggerated expressions."
+- References sit on a **plain, softly blurred coloured backdrop, never a white or grey studio**; those pull image models toward stock photos.
+- Every Short gets **new characters, sets and props** designed from its own script, always in the locked house style. Reuse a character only when the user asks for a recurring one.
 - Make each character, set and prop as a reference image before any shot.
 - Build every shot's keyframe from those references (`shorts-assets`).
 
 - **One picture per caption phrase** (2–4 words). Cut about every **1–1.5 s**.
 - **Open each new scene** with one wide establishing shot, then go close.
-- **Characters:** semi-realistic, slightly stylised 3D people with expressive eyes. Keep backgrounds simple.
-- **Lighting and lenses:** soft studio light, shallow depth of field and macro close-ups of hands and objects (a "tabletop" feel).
+- **Characters:** stock-3D people with realistic proportions, normal-sized eyes and simple, slightly blank faces (see the anti-cartoon clause above). Keep backgrounds simple.
+- **Lighting and lenses:** the style frame's flat soft light, shallow depth of field and macro close-ups of hands and objects (a "tabletop" feel).
 - **Colour:**
   - Use cool or teal-grey surroundings and give the **story object one warm accent colour** (orange, red or gold), so the eye always finds it.
   - Keep a fixed overlay colour code: **green** = works or safe, **red** = fails or danger, **yellow** = look here, **cyan** = movement arrows.
@@ -88,7 +94,7 @@ Default `STYLE_house` description, used in every image prompt (see `shorts-asset
   - x-ray or cutaway views;
   - thought bubbles for temptation or imagination;
   - labels on props ("BASIC" and "SPECIAL" cans) so the story reads with the sound off.
-- **Brand inside the world:** put the channel's name or logo on a prop in most videos (a T-shirt, a sign, packaging), rather than a corner watermark. Seen in 12 of 20.
+- **Brand inside the world:** every Short shows the channel name, spelled exactly, on an in-world object or clothing item chosen to fit that story (a T-shirt, cap, mug, box, bag, poster, sign, badge, newspaper, truck…), never a corner watermark. It appears in at least 2 shots: one in the first third, and one clear close-up or the ending shot. Seen in 12 of 20.
 - **Captions:** burned in, 2–3 words at a time, white bold sans-serif with a dark outline or soft shadow, centred just below the middle of the frame.
 
 ## 6. Audio
@@ -113,7 +119,7 @@ Never end on a vague summary sentence ("one day this will help…"); the weakest
 ## 8. Checklist before production
 
 - [ ] Title states the premise, 3–8 words, one emoji
-- [ ] First line is mid-action, and frame 1 shows it
+- [ ] First line is mid-action and states the goal within 3 s; the first seconds are real motion
 - [ ] There's a character with something at stake
 - [ ] Word count fits the length (≈170 wpm)
 - [ ] There's a reveal or payoff after the midpoint

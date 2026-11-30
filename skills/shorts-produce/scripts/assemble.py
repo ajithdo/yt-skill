@@ -101,6 +101,12 @@ def zoompan_filter(motion, frames, fps):
             f"zoompan=z='{z}':x='{x}':y='{y}':d={frames}:s={W}x{H}:fps={fps},setsar=1")
 
 
+def cleaned(path):
+    """Prefer the copy clean_marks.py wrote next to it in clean/ (visible AI marks removed), if there is one."""
+    alt = path.parent / 'clean' / path.name
+    return alt if path.parent.name != 'clean' and alt.is_file() else path
+
+
 def plan_timing(shots, words, voice_dur, tail):
     """Return [[start, end], ...] per shot and the method used.
 
@@ -198,8 +204,8 @@ def main():
             dur = max(0.3, en - st)
             frames = max(1, round(dur * a.fps))
             cell = lambda k: (s.get(k) or '').strip()  # noqa: E731
-            asset = (folder / cell('asset')).resolve() if cell('asset') else None
-            keyframe = (folder / cell('keyframe')).resolve() if cell('keyframe') else None
+            asset = cleaned((folder / cell('asset')).resolve()) if cell('asset') else None
+            keyframe = cleaned((folder / cell('keyframe')).resolve()) if cell('keyframe') else None
             out = tmp / f'shot{i:03d}.mp4'
             enc = ['-c:v', 'libx264', '-preset', a.preset, '-crf', str(a.crf), '-pix_fmt', 'yuv420p', '-an']
             motion, offset = cell('motion') or 'none', None
@@ -236,7 +242,8 @@ def main():
             used = {'asset': cell('asset'), 'keyframe': cell('keyframe')}.get(source, '')
             sources.append((source, used, offset))
             at = f' @{offset:.2f}s' if offset is not None else ''
-            print(f'  shot {i:>2}: {st:6.2f}-{en:6.2f}s  {source:<11} {asset.name}{at}', flush=True)
+            mark = ' (clean)' if asset.parent.name == 'clean' else ''
+            print(f'  shot {i:>2}: {st:6.2f}-{en:6.2f}s  {source:<11} {asset.name}{at}{mark}', flush=True)
 
         listing = tmp / 'list.txt'
         listing.write_text(''.join(f"file '{p.as_posix()}'\n" for p in parts), encoding='utf-8')

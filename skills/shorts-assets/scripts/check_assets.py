@@ -95,11 +95,20 @@ def main():
                 errors.append(f'Shot {n}: clip_start "{cs}" is not a number of seconds.')
                 s['clip_start'] = ''
     brand = [i for i in by_id if i.upper().startswith('PROP_BRAND')]
+    brand_shots = [k for k, s in enumerate(shots) if any(i in brand for i in split_ids(s.get('refs')))]
     if not brand:
-        warns.append('No brand prop. Add a PROP_brand_… row (for example a T-shirt, mug or sign printed with the '
-                     'channel name in quotes) from library/library.csv, and put it in at least one shot.')
-    elif not any(i in used_ids for i in brand):
-        warns.append(f'The brand prop ({", ".join(brand)}) is not in any shot. Add it to at least one shot\'s refs.')
+        warns.append('No brand prop. Add a PROP_brand_… row (an object or clothing item that fits this story, printed '
+                     'with the channel name in quotes) and put it in at least 2 shots.')
+    elif not brand_shots:
+        warns.append(f'The brand prop ({", ".join(brand)}) is not in any shot. Add it to at least 2 shots\' refs: '
+                     'one in the first third, one close-up or the ending shot.')
+    else:
+        if len(brand_shots) < 2:
+            warns.append(f'The brand prop ({", ".join(brand)}) is in only 1 shot. Use it in at least 2: one in the '
+                         'first third, one close-up or the ending shot.')
+        if shots and min(brand_shots) >= max(1, len(shots) // 3):
+            warns.append(f'The brand prop ({", ".join(brand)}) first appears after the first third of the shots. '
+                         'Show it once early.')
     unused = [i for i in by_id if i not in used_ids and not i.startswith('STYLE_')]
     if unused:
         warns.append(f'Not used by any shot (skip making them?): {", ".join(unused)}.')

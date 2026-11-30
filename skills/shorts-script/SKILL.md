@@ -4,7 +4,7 @@ description: Write a fact-checked, original 25–60 second YouTube Shorts narrat
 license: MIT
 allowed-tools: Bash, Read, Write, Edit, WebSearch, WebFetch, AskUserQuestion
 metadata:
-  version: "0.2.0"
+  version: "0.4.0"
 ---
 
 # Shorts script
@@ -25,7 +25,7 @@ An idea: from `content-ideas/ideas-backlog.md` by number, from the user, or from
    - Stories: 45–60 s, so 130–170 words.
    - Both assume ≈170 wpm.
 3. **Write the narration.**
-   - **First line:** mid-scene action (or instructions, or "If you…?" when the template calls for it). Make frame 1 able to show it.
+   - **First line:** mid-scene action (or instructions, or "If you…?" when the template calls for it). Make frame 1 able to show it. It also states the character's goal or premise, so a viewer knows within 3 seconds what they are trying to do. Write it so the first seconds can be real motion: an action a video clip can show, even as a macro or hands-only shot.
    - **Shape:** one sentence per beat, short clauses, concrete nouns you can picture.
    - **Reveal:** "You see," (or "But…", "Meaning…") introduces it after the midpoint.
    - **Ending:** a line that sets up the final picture (reaction, punchline, twist, payoff or loop), never a vague summary.

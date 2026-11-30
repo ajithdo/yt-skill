@@ -1,6 +1,6 @@
 {
   "name": "shorts-studio",
-  "version": "0.3.1",
+  "version": "0.4.0",
   "description": "Make original, curiosity-driven animated YouTube Shorts with Claude: research competitors, generate validated ideas, write fact-checked scripts, storyboard, generate and approve every character, background and prop as reference images before any video (Google Flow prompts, review boards, credit budget), consistent keyframes, AI voiceover, word-timed captions, animatic and final render, upload package, and performance reports.",
   "author": {
     "name": "ajithdo"

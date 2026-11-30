@@ -22,12 +22,19 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from assetlib import MODELS, credits, exists, load, profile_number, read_profile, split_ids  # noqa: E402
 
-# A plain backdrop keeps references clean for Flow, but a white photo-studio look pushes image models
-# toward photographs, so references use the house lighting on a plain coloured backdrop.
-PLAIN = ('plain softly blurred teal-blue studio backdrop, lit with the same bright warm high-key light, rim light and '
-         'slight bloom as the style frame')
-MATCH = ('The first attached image is the style reference: match its 3D render look exactly (skin, hair, materials, '
-         'lighting and colours) and change only the subject.')
+# A plain backdrop keeps references clean for Flow, but a white or grey photo-studio look pushes image models
+# toward photographs, so references use the style frame's lighting on a plain, softly blurred coloured backdrop.
+PLAIN = ('plain softly blurred coloured backdrop (teal-blue unless stated otherwise, never a white or grey studio), '
+         'lit exactly like the style frame')
+# References are made by editing the style frame, which keeps the locked house look better than a fresh render.
+MATCH = ('Edit the first attached image (the style frame) with the smallest possible change: keep its 3D render '
+         'quality, detail level, skin, hair, materials, light and colour cast exactly, and replace only the subject '
+         'with what is described here.')
+# Added to every prompt that shows a character: image models drift to Pixar-style faces without it.
+ANTI_CARTOON = ('Normal-sized eyes, simple features, calm natural expression; not a cartoon, not Pixar or Disney '
+                'style, no exaggerated expressions.')
+# Added to every clip prompt: Veo likes to add glows and particles nobody asked for.
+NO_FX = 'No glow, no fire, no sparkles, no particles, unless asked for above.'
 FRAME = ('Vertical 9:16 frame. Keep the main action in the upper two-thirds and leave the area just below '
          'the centre free of important detail (captions go there).')
 NO_TEXT = 'No captions, no subtitles, no watermark, no logos or text unless written in quotes above.'
@@ -57,11 +64,11 @@ def ref_prompts(a, style, has_style_ref=False):
             ('file', 'full body, front',
              f'{s}. Full-body 3D character render for reference. {d}. Full body from head to shoes, standing straight, facing '
              f'the camera, relaxed neutral expression, arms slightly away from the body, no props, {PLAIN}. '
-             f'Vertical 9:16. No text.'),
+             f'{ANTI_CARTOON} Vertical 9:16. No text.'),
             ('file2', 'face close-up, three-quarter view',
              f'{s}. The same character as the reference image: {d}. Head-and-shoulders close-up, three-quarter '
              f'view, gentle natural expression, {PLAIN}. Keep the face, hair, skin tone and clothes exactly as '
-             f'in the reference. Vertical 9:16. No text.'),
+             f'in the reference. {ANTI_CARTOON} Vertical 9:16. No text.'),
         ]
     if kind == 'set':
         out = [('file', 'empty set, wide',
@@ -93,6 +100,17 @@ def describe_refs(ids, by_id):
     if sets:
         parts.append('Setting: ' + ' | '.join(sets) + '.')
     return ' '.join(parts)
+
+
+def brand_line(ids, by_id):
+    """Keyframes that show the brand prop: insist on exact, readable spelling."""
+    for i in ids:
+        if i.upper().startswith('PROP_BRAND') and i in by_id:
+            words = re.findall(r'"([^"]+)"', by_id[i].get('description', ''))
+            word = f'"{words[0]}"' if words else 'the channel name'
+            return (f'The brand text {word} is printed exactly as spelled here, front-facing and fully readable, '
+                    f'not covered by hair, hands or other objects.')
+    return ''
 
 
 def ref_files(ids, by_id, style_id):
@@ -182,11 +200,14 @@ def main():
         files = ref_files([i for i in ids if i in by_id], by_id, style_id)
         tags = [f"@{flow_name(by_id[i])}" for i in ids if i in by_id and by_id[i]['kind'] == 'character']
         overlay = s.get('overlay', '')
+        has_char = any(by_id[i]['kind'] == 'character' for i in ids if i in by_id)
         prompt = ' '.join(p for p in [
             f"{s.get('camera') or 'Medium shot'}: {s.get('notes') or ''}".strip().rstrip('.') + '.',
             describe_refs(ids, by_id),
+            brand_line(ids, by_id),
             (f'Overlay: {overlay}. {OVERLAY_RULE}' if overlay else ''),
             (f'Style: {style_text}.' if style_text else ''),
+            (ANTI_CARTOON if has_char else ''),
             FRAME,
             'Match the reference images exactly: same faces, hair, bodies, clothes, colours and set.',
             NO_TEXT,
@@ -222,7 +243,8 @@ def main():
                  and by_id[i]['kind'] == 'character']
         keep = f"Keep {', '.join(chars)} exactly as in the reference. " if chars else 'Keep everything exactly as in the start frame. '
         prompt = (f"{c.get('prompt', '').rstrip('.')}. {keep}Smooth, natural motion. No one speaks, no dialogue, "
-                  f"no music. No text, no captions." + (f' Style: {style_text}.' if style_text else ''))
+                  f"no music. No text, no captions. {NO_FX}" + (f' {ANTI_CARTOON}' if chars else '') +
+                  (f' Style: {style_text}.' if style_text else ''))
         warn = f"  ⚠ {m['label']} retires {m['retires']}" if m.get('retires') else ''
         L += [f"### {box(done)} Clip {c.get('clip')} → `{c.get('file')}` · {m.get('label', model)} · {secs} s · "
               f"{cost if cost is not None else '?'} credits · used by shots {used}{warn}", '',

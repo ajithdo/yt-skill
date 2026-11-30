@@ -7,6 +7,7 @@
 - **Channel name:**
 - **One-line promise** (what every video gives the viewer):
 - **Brand mark on props** (text or logo placed inside scenes, e.g. on a T-shirt or sign):
+- **Channel ID** (checked in the Studio URL before any upload):
 
 ## Series
 <!-- 2–5 repeatable series. Format: Name: what it covers / beat template (A–F from the playbook) -->
@@ -32,7 +33,9 @@
 - **Flow credits per Short:** 60
 
 ## Voice & sound
-- **Voice:** my own recording / Kokoro voice (e.g. am_michael) at speed 1.0
+- **Voice:** my own recording / Kokoro voice (e.g. am_michael) at speed 1.0 / ElevenLabs voice
+- **ElevenLabs voice ID, model and speed** (optional; the same voice for every Short):
+- **ElevenLabs plan** (free-plan takes are test-only; re-record on a paid plan before publishing):
 - **Music source:** YouTube Audio Library / other licensed library
 - **Speaking speed target:** 170 wpm
 
@@ -40,3 +43,5 @@
 - **Length:** explainers 25–40 s, stories 45–60 s
 - **Uploads per week:**
 - **Max hours per video:**
+- **Final videos folder** (finished videos are copied here, final videos only):
+- **Covers folder** (finished covers are copied here):

@@ -4,7 +4,7 @@ description: Turn an approved Shorts script into a shot-by-shot storyboard (one 
 license: MIT
 allowed-tools: Bash, Read, Write, Edit, AskUserQuestion
 metadata:
-  version: "0.3.1"
+  version: "0.4.0"
 ---
 
 # Shorts storyboard
@@ -32,7 +32,7 @@ All go in `production/<slug>/`:
    - `clip_start`: seconds into the clip. Leave it blank to continue from where the previous use of that clip stopped.
    - `start` and `end`: leave blank. Timing comes from the voiceover's word timestamps. Fill them only to force a timing, in seconds.
    - Write it as proper CSV: wrap any cell that contains a comma or quote in double quotes, and double any quote inside, for example `"red label ""8 MONTHS"""`.
-3. **`assets.csv`:** every character, set and prop the shots use, plus the house style, each with a locked description. See `SKILL_DIR/../shorts-assets/SKILL.md` for the columns and how to write descriptions. Reuse IDs from `library/library.csv` where they fit.
+3. **`assets.csv`:** every character, set and prop the shots use, plus the house style, each with a locked description. See `SKILL_DIR/../shorts-assets/SKILL.md` for the columns and how to write descriptions. Take only the style frame and brand props from `library/library.csv`. Design **new characters, sets and props from this script**, always in the channel's locked house style; reuse older ones only when the user asks for a recurring character. For a **real story**, research the real people, places and objects first (see "Real stories" in the `shorts-assets` SKILL.md).
 4. **`clips.csv`:** which shots become AI video clips, within the profile's credit budget. Columns and the budget rule are in the `shorts-assets` SKILL.md. If the visual method is Blender, or there is no video budget, leave it out: every shot is then a still with motion.
 5. **`prompts.md`:**
    - AI visuals: don't write it by hand. Run `python "SKILL_DIR/../shorts-assets/scripts/make_prompts.py" production/<slug>`.
@@ -41,7 +41,7 @@ All go in `production/<slug>/`:
 ## How to cut the script into shots
 
 - **One shot per caption phrase** of about 2–5 words, so a new picture lands about every 1–1.5 s. A 35 s explainer has roughly 20–30 shots.
-- **Shot 1 shows the first line's action immediately.** No title cards and no logos.
+- **Shot 1 shows the first line's action immediately.** No title cards and no logos. Plan it as real motion (a video clip, even a macro or hands-only one) that raises a visual question, never a still repeated across the first shots.
 - **New scene:** start with one wide establishing shot, then go medium and close.
 - **Key objects:** use macro close-ups with a shallow depth of field.
 - **Explaining a mechanism:** cutaways, x-ray views and slow push-ins.
@@ -53,7 +53,7 @@ All go in `production/<slug>/`:
   - thought bubbles;
   - prop labels.
 - **Colour:** keep the story object in the profile's accent colour, against muted or cool surroundings.
-- **Brand:** put the library's `PROP_brand_…` prop (the channel name on a T-shirt, mug or sign) in the `refs` of at least one shot, ideally a shot that is on screen for a while.
+- **Brand:** pick a `PROP_brand_<item>` that fits this story's world (the channel name, spelled exactly, on a T-shirt, cap, mug, box, bag, poster, sign, badge, newspaper, truck…) and add it to `assets.csv`. Put it in the `refs` of **at least 2 shots**: one in the first third, and one clear close-up or the ending shot. Name those shots in `storyboard.md`. For a real story, put it on something that fits the real setting without changing facts (a background poster, a prop, a modern character's shirt), never on a real person's real uniform or a real company's product.
 - **Last shot:** the picture ending from the script. Hold it 1–2 s after the last word.
 - **Sound effects** on physical actions and on overlay pop-ins.
 - **Music:** one bed for the whole video. Mark any planned drop before the reveal and the return.
@@ -74,6 +74,10 @@ Style: <STYLE_ id> | Accent: <colour> | Cast: <CHAR_ ids> | Sets: <SET_ ids> | C
 - **One keyframe per shot,** built from the references. Close-ups of hands and objects are keyframes too: give them the prop's ID in `refs`.
 - **Pick clips for motion that carries meaning:** pouring, falling, machines moving, the reveal, a reaction. Let one 8 s clip feed 2–4 shots: a wide, a `punch-in`, and a later moment via `clip_start`. Keep the rest as stills with zoom or pan; Zack-style pacing cuts every 1–1.5 s, so stills don't feel static.
 - **First frames:** the shot that opens a clip is the clip's start frame (`first_frame` in `clips.csv` = that shot's keyframe).
+- **One continuous clip segment per action beat:** when one action spans several shots, those shots play the same clip in sequence (a blank `clip_start` continues where the previous shot stopped), so the motion never jumps.
+- **No clip slivers under 1 second between stills.** A short burst of motion sandwiched between two stills reads as dropped frames. Example (Short #001): a 0.8 s "grab" clip between two stills looked like skipped frames, and one continuous 2.5 s segment fixed it.
+- **Clip prompts forbid unwanted effects:** say "no glow, no fire, no sparkles, no particles" unless the shot needs them.
+- **Credit cap:** keep the clips within the profile's "Flow credits per Short", and pass `max_credits` on every video generation.
 
 ## Blender notes (when the visual method is Blender)
 
@@ -99,5 +103,5 @@ Style: <STYLE_ id> | Accent: <colour> | Cast: <CHAR_ ids> | Sets: <SET_ ids> | C
 ## Rules
 
 - Original visuals only. Don't recreate another channel's characters, sets, mascots or signature shots.
-- No real people's likeness, and no photos of public figures in assets.
+- No private individuals' likeness, and never upload photos of real people to an image tool. In a **real-story** Short, real public or historical figures may be shown in the house style (not photoreal), looking like the real people as described in text, and only doing what they really did. The AI disclosure is then always on.
 - If the visuals will be realistic AI imagery, note in `storyboard.md` that YouTube's altered/synthetic content disclosure may apply; `shorts-package` will check it.
