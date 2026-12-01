@@ -1,10 +1,10 @@
 ---
 name: shorts-produce
-description: Produce a YouTube Short from its storyboard - AI or recorded voiceover, word-timed burned-in captions, a timed animatic with placeholder cards to check pacing, then the final 1080x1920 video with ducked music - all locally and free (Kokoro TTS, faster-whisper, FFmpeg). Use when the user wants a voiceover, captions/subtitles, an animatic, or to assemble or render the final Short.
+description: Produce a YouTube Short from its storyboard - AI or recorded voiceover (ElevenLabs "Matthew" by default, Kokoro as the free fallback), word-timed burned-in captions, a timed animatic with placeholder cards to check pacing, then the final 1080x1920 video with ducked music (faster-whisper, FFmpeg). Use when the user wants a voiceover, captions/subtitles, an animatic, or to assemble or render the final Short.
 license: MIT
 allowed-tools: Bash, Read, Write, Edit, AskUserQuestion
 metadata:
-  version: "0.4.0"
+  version: "0.4.1"
 ---
 
 # Shorts produce
@@ -25,15 +25,22 @@ metadata:
   - macOS: `brew install espeak-ng`.
   - Linux: `apt install espeak-ng`.
 - **Model downloads on first run,** from Hugging Face: the Kokoro model (about 330 MB) and the Whisper `small.en` model (about 480 MB).
+- **ElevenLabs API key** (for the default voice): the user sets `ELEVENLABS_API_KEY` in their own terminal or Windows user environment. Never ask them to paste the key into the chat. The key needs text-to-speech access; `--list-voices` also needs `voices_read`.
 
 ## Steps
 
 ### 1. Voiceover → `voice.wav`
 
-Use the voice choice in `channel-profile.md`:
+Use the voice choice in `channel-profile.md`. When the profile names none, use the default ElevenLabs voice.
 
-- **ElevenLabs (when the profile names an ElevenLabs voice):** use the profile's voice ID, model and speed, with the command the profile gives, and the same voice for every Short. Free-plan takes are **test-only**: the final voice of anything published is re-recorded on a paid plan. Note the plan in `licences.md`.
-- **AI voice (Kokoro):**
+- **ElevenLabs (the default):** voice **"Matthew"** (`ookcfIYgQDpBT5ueX6gr`), model `eleven_multilingual_v2`, speed **1.05** (about 170 wpm), the same voice for every Short. These are the script's defaults:
+  ```bash
+  python "SKILL_DIR/scripts/elevenlabs_tts.py" production/<slug>/script.md
+  ```
+  - If the profile names another ElevenLabs voice, pass `--voice <ID>` and `--speed <n>`.
+  - It reads only the ```` ```narration ```` block, writes `voice_elevenlabs.mp3`, `voice.wav` and `voice_settings.json`, and reports the words per minute.
+  - **Licence:** free-plan takes are **test-only**; the final voice of anything published is made on a paid plan. Note the plan in `licences.md`.
+- **AI voice (Kokoro, the free fallback):**
   ```bash
   python "SKILL_DIR/scripts/tts.py" production/<slug>/script.md --voice am_michael --speed 1.0
   ```

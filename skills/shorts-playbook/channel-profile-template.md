@@ -33,8 +33,8 @@
 - **Flow credits per Short:** 60
 
 ## Voice & sound
-- **Voice:** my own recording / Kokoro voice (e.g. am_michael) at speed 1.0 / ElevenLabs voice
-- **ElevenLabs voice ID, model and speed** (optional; the same voice for every Short):
+- **Voice:** ElevenLabs "Matthew" (default) / another ElevenLabs voice / Kokoro voice (e.g. am_michael) at speed 1.0 / my own recording
+- **ElevenLabs voice ID, model and speed** (the same voice for every Short): `ookcfIYgQDpBT5ueX6gr`, eleven_multilingual_v2, 1.05 (default)
 - **ElevenLabs plan** (free-plan takes are test-only; re-record on a paid plan before publishing):
 - **Music source:** YouTube Audio Library / other licensed library
 - **Speaking speed target:** 170 wpm
