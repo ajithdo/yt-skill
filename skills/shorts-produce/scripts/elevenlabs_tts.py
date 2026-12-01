@@ -10,7 +10,7 @@ Usage:
   python elevenlabs_tts.py production/001-slug/script.md [--voice ookcfIYgQDpBT5ueX6gr] [--speed 1.05]
       [--model eleven_multilingual_v2] [--stability 0.5] [--similarity 0.75] [--style 0.0]
 
-Default voice: ElevenLabs "Matthew" (ookcfIYgQDpBT5ueX6gr), model eleven_multilingual_v2, speed 1.05
+Default voice: ElevenLabs "Adam" (ookcfIYgQDpBT5ueX6gr), model eleven_multilingual_v2, speed 1.05
 (about 170 wpm). --voice takes another voice ID or a voice name from your account.
 
 Output, next to script.md: voice_elevenlabs.mp3 (as delivered) and voice.wav (mono 44.1 kHz,
@@ -32,7 +32,7 @@ import urllib.request
 from pathlib import Path
 
 API = 'https://api.elevenlabs.io/v1'
-DEFAULT_VOICE = 'ookcfIYgQDpBT5ueX6gr'  # ElevenLabs "Matthew", the default narrator for every Short
+DEFAULT_VOICE = 'ookcfIYgQDpBT5ueX6gr'  # ElevenLabs "Adam", the default narrator for every Short
 
 
 def api_key():

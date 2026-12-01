@@ -1,10 +1,10 @@
 ---
 name: shorts-produce
-description: Produce a YouTube Short from its storyboard - AI or recorded voiceover (ElevenLabs "Matthew" by default, Kokoro as the free fallback), word-timed burned-in captions, a timed animatic with placeholder cards to check pacing, then the final 1080x1920 video with ducked music (faster-whisper, FFmpeg). Use when the user wants a voiceover, captions/subtitles, an animatic, or to assemble or render the final Short.
+description: Produce a YouTube Short from its storyboard - AI or recorded voiceover (ElevenLabs "Adam" by default, Kokoro as the free fallback), word-timed burned-in captions, a timed animatic with placeholder cards to check pacing, then the final 1080x1920 video with ducked music (faster-whisper, FFmpeg). Use when the user wants a voiceover, captions/subtitles, an animatic, or to assemble or render the final Short.
 license: MIT
 allowed-tools: Bash, Read, Write, Edit, AskUserQuestion
 metadata:
-  version: "0.4.1"
+  version: "0.4.2"
 ---
 
 # Shorts produce
@@ -33,7 +33,7 @@ metadata:
 
 Use the voice choice in `channel-profile.md`. When the profile names none, use the default ElevenLabs voice.
 
-- **ElevenLabs (the default):** voice **"Matthew"** (`ookcfIYgQDpBT5ueX6gr`), model `eleven_multilingual_v2`, speed **1.05** (about 170 wpm), the same voice for every Short. These are the script's defaults:
+- **ElevenLabs (the default):** voice **"Adam"** (`ookcfIYgQDpBT5ueX6gr`), model `eleven_multilingual_v2`, speed **1.05** (about 170 wpm), the same voice for every Short. These are the script's defaults:
   ```bash
   python "SKILL_DIR/scripts/elevenlabs_tts.py" production/<slug>/script.md
   ```
