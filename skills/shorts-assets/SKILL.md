@@ -4,7 +4,7 @@ description: Make every visual for a Short before any video is generated - a loc
 license: MIT
 allowed-tools: Bash, Read, Write, Edit, AskUserQuestion
 metadata:
-  version: "0.4.0"
+  version: "0.4.5"
 ---
 
 # Shorts assets: references first, video last
@@ -28,7 +28,7 @@ All paths inside them are relative to `production/<slug>/`.
 
 ```
 id,kind,name,description,file,file2,status,notes
-STYLE_house,style,House style,"2018-era console-game real-time render that clearly looks computer-generated, like stock 3D human models in a game engine … soft real-time global illumination, gentle shadows … Not photorealistic, not a photograph, not a cartoon, not Pixar or Disney style … Palette: rich natural colours that suit the story's setting, never an all-white scene, one contrasting story object",../../library/STYLE_house.png,,approved,a man at a kitchen table holding an orange mug
+STYLE_house,style,House style,"2019-era late-generation console-game real-time render that clearly looks computer-generated, like stock 3D human models in a game engine … soft real-time global illumination, gentle shadows, soft subsurface skin, fine strand-like game hair, cloth weave, volumetric light rays, soft depth of field … Not photorealistic, not a photograph, not a cartoon, not Pixar or Disney style … Palette: rich natural colours that suit the story's setting, never an all-white scene, one contrasting story object",../../library/STYLE_house.png,,approved,a man at a kitchen table holding an orange mug
 CHAR_amma,character,Amma,"Woman in her 50s, slim, warm brown skin, oval face …",refs/CHAR_amma.png,refs/CHAR_amma_2.png,todo,
 SET_well,set,Stepwell,"Deep sandstone stepwell, stone staircases zig-zagging down seven levels …",refs/SET_well.png,,todo,
 PROP_pot,prop,Clay pot,"Round unglazed terracotta water pot, bright orange …",refs/PROP_pot.png,,todo,
