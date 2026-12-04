@@ -4,7 +4,7 @@ description: End-to-end pipeline for one original curiosity-driven animated YouT
 license: MIT
 allowed-tools: Bash, Read, Write, Edit, WebSearch, WebFetch, AskUserQuestion
 metadata:
-  version: "0.4.0"
+  version: "0.4.6"
 ---
 
 # Make a Short (full pipeline)
@@ -39,7 +39,7 @@ Read `SKILL_DIR/../shorts-playbook/playbook.md` once at the start. It is the for
    - Before installing anything, check the setup and ask.
    - Render the animatic, then **checkpoint**: the user watches it and approves the pacing.
 6. **References, before any video:** make the style frame (or reuse the library's), every character, set and prop. Review the reference board, then **checkpoint**: the user approves the cast and sets.
-7. **Keyframes:** one still per shot from the approved references. Review the keyframe board and render the keyframe animatic, then **checkpoint**: the user approves and confirms the credits for the clips.
+7. **Keyframes:** one still per shot from the approved references. Review the keyframe board and render the keyframe animatic, then **checkpoint**: the user approves and confirms the credits for the clips. Then clean the keyframes' marks (produce step 4b), so every clip starts from a clean frame.
 8. **Clips:** generate only the planned clips and check them against the references.
    - This stage happens in Flow (the user, or Claude through a browser if the user asks), so the session can pause after handing over `prompts.md`.
    - When the user says the files are ready, file them in (inbox) and carry on.
@@ -64,7 +64,7 @@ When the user says "continue" or names a slug:
 - **Story:** a character with stakes, the reveal after the midpoint, and an ending on a picture.
 - **Length and pace:** 25–40 s for explainers and 45–60 s for stories, at ≈170 wpm, with a new shot every 1–1.5 s. Each action beat plays one continuous clip segment; no clip slivers under 1 s between stills.
 - **Visuals:** the locked house style (one style frame for the whole channel, the same in every Short), new characters, sets and props for every Short (recurring ones only when the user asks), the overlay colour code, an accent-coloured story object, and the channel's name on an in-world item in at least 2 shots.
-- **Polish:** visible AI marks cleaned (disclosure on), a motion-graphics pass designed for this Short, synthesised sound effects, the final file named exactly as the title, and a custom cover.
+- **Polish:** visible AI marks cleaned by exact un-blending and sharp patch fills, never blurred or cropped, and checked at 4x contrast (disclosure on), a motion-graphics pass designed for this Short, synthesised sound effects, the final file named exactly as the title, and a custom cover.
 - **Consistency:** references before keyframes, keyframes before clips. No video credits are spent before the user approves the keyframe animatic.
 
 ## Rules

@@ -4,7 +4,7 @@ description: Produce a YouTube Short from its storyboard - AI or recorded voiceo
 license: MIT
 allowed-tools: Bash, Read, Write, Edit, AskUserQuestion
 metadata:
-  version: "0.4.4"
+  version: "0.4.6"
 ---
 
 # Shorts produce
@@ -18,7 +18,7 @@ metadata:
   ```bash
   python -m pip install "kokoro>=0.9.4" soundfile faster-whisper pillow numpy opencv-python-headless
   ```
-  (`numpy` and `opencv-python-headless` are for `clean_marks.py` and `motion_graphics.py`.)
+  (`numpy` and `opencv-python-headless` are for `clean_marks.py` and `motion_graphics.py`; `clean_marks.py` also reads the mark maps in `scripts/marks/`.)
   If pip fails on a very new Python (for example, no PyTorch wheel yet), install Python 3.12 and use it for these steps.
 - **espeak-ng,** which Kokoro uses for unusual words.
   - Windows: the MSI from the espeak-ng GitHub releases page.
@@ -80,18 +80,22 @@ So rerun step 3 at any point to see progress:
 - **Video clips** are cropped to 9:16 and start at `clip_start` seconds. When `clip_start` is blank, the shot continues where the previous use of the same clip stopped, so one 8 s clip can feed several shots. `motion` = `punch-in` crops in 1.25× for a closer framing. If a clip runs out before its shot ends, the last frame is held.
 - **`timeline.csv`** records which file and clip offset each shot used.
 
-### 4b. Clean the visible AI marks
+### 4b. Clean the visible AI marks (no blur, no cropping)
 
-Flow stills carry a Gemini sparkle and Veo clips an "AI Veo" badge in the bottom-right corner. Remove them only when YouTube's AI disclosure (altered or synthetic content) will be set to **Yes**; Google's invisible SynthID watermark stays either way.
+Flow stills carry a Gemini sparkle (and, on newer builds, a frosted "AI" pill), and Veo clips carry a "Veo" tag, all in the bottom-right corner. Remove them only when YouTube's AI disclosure (altered or synthetic content) will be set to **Yes**; Google's invisible SynthID watermark stays either way.
 
 ```bash
-python "SKILL_DIR/scripts/clean_marks.py" --folder production/<slug> --crop <clips with a camera push-in>
+python "SKILL_DIR/scripts/clean_marks.py" --folder production/<slug> --check
 ```
 
-- It writes cleaned copies of every keyframe and clip that `shots.csv` uses into `assets/clean/`, and never touches the originals. Rerun it after replacing a file; finished copies are skipped.
-- Clips with a camera push-in carry a moving sparkle, so list them after `--crop` (for example `--crop clip_C.mp4 clip_F.mp4`). They are cropped to 0.8× toward the top instead of inpainted.
+- **When:** run it on the keyframes **before** the clips are made, so every clip starts from a clean frame, and again after the clips arrive. It writes cleaned copies of every keyframe and clip that `shots.csv` uses into `assets/clean/` and never touches the originals; finished copies are skipped.
+- **How:** the marks are fixed see-through overlays, so they are subtracted exactly and the real picture underneath comes back. Where nothing real survives (a sparkle the image model re-painted from a marked reference, or the "AI" pill), the spot is filled with sharp texture patches copied from right next to it. Never hide a mark with blur, smudgy inpainting or cropping: viewers see the smudge, and a crop changes the approved framing.
+- **Check:** Read every `boards/marks-check-N.png` (before | after | after at 4x contrast). A mark left behind shows clearly at 4x.
+  - If the image model painted extra sparkle copies or a whitish ghost elsewhere in a still, add `--fill kfNN=x0,y0,x1,y1` (a box in that still's own pixels) and rerun. Only the light, greyish mark pixels inside the box are filled.
+  - For a ghost too faint to be found, `--fill kfNN=x0,y0,x1,y1:all` fills the whole box. Keep such a box clear of leaves, pebbles and other distinct objects, whose texture would be copied in; use several boxes around them.
+- **A clip that starts with a sparkle** (the script warns) carries a moving mark: regenerate it from the cleaned keyframe.
 - `assemble.py` uses the `assets/clean/` copy of a file whenever one exists (its log marks those shots "(clean)").
-- Check a before/after crop of the corner on a few files.
+- **Before upload,** check the bottom-right corner of the final video at 4x contrast on a dozen frames.
 
 ### 5. Caption-free base render → `base_nocap.mp4`
 
@@ -136,5 +140,5 @@ Captions are burned in step 6, on top of the graphics, so they are left out here
 - **Voices:** don't clone a real person's voice without their consent.
 - **Real people:** no private individuals' likeness and no photos of real people in assets. Real public or historical figures appear only in real-story Shorts, in the house style (see the `shorts-assets` SKILL.md, "Real stories").
 - **Never delete files:** move anything you would overwrite into `_old/<date>/` first.
-- **Visible AI marks** are removed only when the AI disclosure is set to Yes.
+- **Visible AI marks** are removed only when the AI disclosure is set to Yes, and only by `clean_marks.py` (exact un-blending and sharp patch fills): never blur, smudge or crop.
 - **Don't claim it's final** if `assemble.py` reported placeholders.

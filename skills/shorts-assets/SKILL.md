@@ -4,7 +4,7 @@ description: Make every visual for a Short before any video is generated - a loc
 license: MIT
 allowed-tools: Bash, Read, Write, Edit, AskUserQuestion
 metadata:
-  version: "0.4.5"
+  version: "0.4.6"
 ---
 
 # Shorts assets: references first, video last
@@ -28,7 +28,7 @@ All paths inside them are relative to `production/<slug>/`.
 
 ```
 id,kind,name,description,file,file2,status,notes
-STYLE_house,style,House style,"2019-era late-generation console-game real-time render that clearly looks computer-generated, like stock 3D human models in a game engine … soft real-time global illumination, gentle shadows, soft subsurface skin, fine strand-like game hair, cloth weave, volumetric light rays, soft depth of field … Not photorealistic, not a photograph, not a cartoon, not Pixar or Disney style … Palette: rich natural colours that suit the story's setting, never an all-white scene, one contrasting story object",../../library/STYLE_house.png,,approved,a man at a kitchen table holding an orange mug
+STYLE_house,style,House style,"High-detail 2019 console-game render at in-engine cinematic quality that clearly looks computer-generated, like stock 3D human models in a modern game engine … finely detailed skin with natural wrinkles, individually rendered hair strands, every small surface detail crisp (pine needles, bark, fabric threads), warm cinematic key light, soft shadows, shallow depth of field … Still recognisably a game render: not a photograph, not live-action footage, not a cartoon, not Pixar or Disney style … Palette: rich natural colours that suit the story's setting, never an all-white scene, one contrasting story object",../../library/STYLE_house.png,,approved,a man at a kitchen table holding an orange mug
 CHAR_amma,character,Amma,"Woman in her 50s, slim, warm brown skin, oval face …",refs/CHAR_amma.png,refs/CHAR_amma_2.png,todo,
 SET_well,set,Stepwell,"Deep sandstone stepwell, stone staircases zig-zagging down seven levels …",refs/SET_well.png,,todo,
 PROP_pot,prop,Clay pot,"Round unglazed terracotta water pot, bright orange …",refs/PROP_pot.png,,todo,
@@ -74,11 +74,11 @@ shot,narration,asset,motion,start,end,notes,camera,overlay,refs,keyframe,clip_st
 
 ```
 clip,file,model,seconds,first_frame,last_frame,refs,prompt,shots
-A,assets/clip_A.mp4,veo-3.1-lite,8,assets/kf03.png,,CHAR_amma;SET_well,"Slow crane down from the rim as villagers dig, revealing the levels below",3;4;6
+A,assets/clip_A.mp4,veo-3.1-lite,8,assets/clean/kf03.png,,CHAR_amma;SET_well,"Slow crane down from the rim as villagers dig, revealing the levels below",3;4;6
 ```
 
 - **`model`**: `veo-3.1-lite` (the default), `omni-flash-1.2-720p` or `omni-flash-1.2-360p`. Fast and Quality retire on 5 December 2026.
-- **`first_frame`** (usually a shot's keyframe) makes it a Frames clip, which keeps the look best. With it blank, the clip uses `refs` as Ingredients (Veo 3.1 Lite: 8 s only).
+- **`first_frame`** (usually a shot's keyframe, as its cleaned copy in `assets/clean/`) makes it a Frames clip, which keeps the look best. A start frame that still carries Flow's sparkle gives a clip with a moving mark that can't be removed cleanly. With it blank, the clip uses `refs` as Ingredients (Veo 3.1 Lite: 8 s only).
 - **`prompt`**: camera move and subject motion only. The scripts add the consistency and no-dialogue lines.
 - **`shots`**: every shot that plays this clip. One 8 s clip should feed 2–4 shots (a wide, a punch-in, a later moment).
 
@@ -141,7 +141,8 @@ This writes `prompts.md`: every reference, keyframe and clip, in order, with the
 
 ### 4. Keyframes
 
-1. Make one keyframe per shot from `prompts.md`, attaching the listed references.
+1. Make one keyframe per shot from `prompts.md`, attaching the listed references and the quality anchor (`refs/QUALITY_anchor.png`, playbook section 5) with "match the render quality and detail level of the <n>th image", backgrounds and props included.
+   - Attach only cleaned images. A raw take's sparkle gets painted into the new image, where it can no longer be subtracted. Clean a single file with `python "SKILL_DIR/../shorts-produce/scripts/clean_marks.py" <raw.png> <clean.png>`.
 2. File them in as in step 3, then run `boards.py production/<slug> keyframes` and Read `boards/keyframes-1.jpg` and the following pages. Check every shot:
    - The same face, hair, outfit and colours as the references, and the same set.
    - It matches the narration it sits under, and the framing matches `camera`.
@@ -156,10 +157,11 @@ This writes `prompts.md`: every reference, keyframe and clip, in order, with the
    ```
    Every shot now shows its real keyframe, so pacing and story can be judged before any video credits are spent.
 5. **Checkpoint:** the user watches `animatic.mp4`, approves, and confirms the credit total for the clips.
+6. Clean the keyframes' marks now (`shorts-produce` step 4b, `clean_marks.py --folder … --check`), so every clip starts from a clean frame.
 
 ### 5. Clips
 
-1. Generate the clips in `clips.csv`, each from its start frame, with 1 output each, in 9:16.
+1. Generate the clips in `clips.csv`, each from its cleaned start frame (`assets/clean/kfNN.png`), with 1 output each, in 9:16.
 2. File them in and rerun `boards.py … keyframes`; clip shots show the frame they will use.
 3. Check that each clip keeps the character's look. If one drifts, rerun it with the face close-up as the end frame, or turn that shot back into a still by clearing its `asset` cell.
    - Make a contact sheet of each clip and Read it:

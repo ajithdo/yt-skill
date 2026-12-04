@@ -139,7 +139,12 @@ def main():
             errors.append(f'Clip {cid}: without a start frame this is an Ingredients clip, which {m["label"]} '
                           f'only makes at {sorted(m["ingredients_seconds"])} s.')
         ff = c.get('first_frame')
-        if ff and ff not in keyframes and not exists(folder, ff):
+        raw_ff = ff.replace('/clean/', '/') if ff else ff
+        if ff and ff != raw_ff and raw_ff in keyframes:      # the cleaned copy of a keyframe
+            if exists(folder, raw_ff) and not exists(folder, ff):
+                warns.append(f'Clip {cid}: start frame {ff} is not made yet: clean the keyframes first '
+                             '(shorts-produce/scripts/clean_marks.py --folder).')
+        elif ff and ff not in keyframes and not exists(folder, ff):
             warns.append(f'Clip {cid}: start frame {ff} is not a shot keyframe and does not exist yet.')
         for i in split_ids(c.get('refs')):
             if i not in by_id:
