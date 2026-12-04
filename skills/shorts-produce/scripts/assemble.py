@@ -256,14 +256,16 @@ def main():
         use_caps = not a.no_captions and (folder / a.captions).is_file()
         vchain = f'[0:v]ass={a.captions}[v]' if use_caps else '[0:v]null[v]'
         fade_at = max(0.0, total - 1.5)
+        # Audio-gap fix (v0.4.4): pad the voice so the mix always runs to the end of the video, and re-stamp the
+        # audio after loudnorm (async=1, first_pts=0) so no 3-4 s hole or timestamp jump appears when the voice ends.
         if a.music:
             cmd += ['-stream_loop', '-1', '-i', str(Path(a.music).resolve())]
-            achain = (f'[1:a]aresample=48000,asplit=2[vo][sc];'
+            achain = (f'[1:a]aresample=48000,apad,asplit=2[vo][sc];'
                       f'[2:a]aresample=48000,volume={a.music_db}dB,afade=t=out:st={fade_at:.2f}:d=1.5[mu];'
                       f'[mu][sc]sidechaincompress=threshold=0.03:ratio=6:attack=15:release=350[duck];'
-                      f'[vo][duck]amix=inputs=2:duration=longest:normalize=0,loudnorm=I=-14:TP=-1.5[a]')
+                      f'[vo][duck]amix=inputs=2:duration=longest:normalize=0,loudnorm=I=-14:TP=-1.5,aresample=48000:async=1:first_pts=0[a]')
         else:
-            achain = '[1:a]aresample=48000,apad,loudnorm=I=-14:TP=-1.5[a]'
+            achain = '[1:a]aresample=48000,apad,loudnorm=I=-14:TP=-1.5,aresample=48000:async=1:first_pts=0[a]'
         cmd += ['-filter_complex', f'{vchain};{achain}', '-map', '[v]', '-map', '[a]',
                 '-c:v', 'libx264', '-preset', a.preset, '-crf', str(a.crf), '-pix_fmt', 'yuv420p', '-r', str(a.fps),
                 '-c:a', 'aac', '-b:a', '192k', '-ar', '48000', '-t', f'{total:.3f}', '-movflags', '+faststart', name]

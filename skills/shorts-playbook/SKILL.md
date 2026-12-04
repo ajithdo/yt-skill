@@ -4,7 +4,7 @@ description: The evidence-based format rules for curiosity-driven animated YouTu
 license: MIT
 allowed-tools: Read, Write, Edit, AskUserQuestion
 metadata:
-  version: "0.4.3"
+  version: "0.4.4"
 ---
 
 # Shorts playbook

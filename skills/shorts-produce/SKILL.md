@@ -4,7 +4,7 @@ description: Produce a YouTube Short from its storyboard - AI or recorded voiceo
 license: MIT
 allowed-tools: Bash, Read, Write, Edit, AskUserQuestion
 metadata:
-  version: "0.4.3"
+  version: "0.4.4"
 ---
 
 # Shorts produce
